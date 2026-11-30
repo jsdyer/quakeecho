@@ -4,6 +4,7 @@ Compare agency estimates of the same Sunshine Coast earthquake and explore where
 
 <!-- coolcode:guide -->
 Search for Sechelt, then compare its community intensity with the preferred Canadian and US magnitudes. Change the minimum response count to see which places are supported by many independent submissions.
+For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. An absent felt-report total means USGS supplied no count.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -23,3 +24,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+Run `python scripts/community_catalog.py` for the monthly USGS snapshot and `python scripts/build.py` to regenerate all community results and their sitemap.

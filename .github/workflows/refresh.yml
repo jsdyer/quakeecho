@@ -2,7 +2,7 @@ name: Check scientific source edition
 on:
   push:
     branches: [main]
-    paths: [scripts/refresh.py, scripts/source.py, .github/workflows/refresh.yml]
+    paths: [scripts/refresh.py, scripts/source.py, scripts/community_catalog.py, .github/workflows/refresh.yml]
   schedule:
     - cron: '39 8 8 * *'
   workflow_dispatch:
@@ -28,6 +28,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install lxml
       - run: python scripts/refresh.py
+      - name: Update community earthquake catalogue
+        run: python scripts/community_catalog.py
       - run: node --test tests/*.test.mjs
       - run: python -m unittest discover -s tests && python scripts/build.py
       - name: Publish the checked edition
