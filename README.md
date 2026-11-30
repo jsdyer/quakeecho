@@ -4,7 +4,7 @@ Compare agency estimates of the same Sunshine Coast earthquake and explore where
 
 <!-- coolcode:guide -->
 Search for Sechelt, then compare its community intensity with the preferred Canadian and US magnitudes. Change the minimum response count to see which places are supported by many independent submissions.
-For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. An absent felt-report total means USGS supplied no count.
+For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation

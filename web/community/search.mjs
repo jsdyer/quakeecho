@@ -1,9 +1,10 @@
+import {withinCoverage} from './coverage.mjs';
 const form = document.querySelector('form');
 const status = document.querySelector('#status');
 const body = document.querySelector('tbody');
 const more = document.querySelector('#more');
 const radians = value => value * Math.PI / 180;
-let records;
+let catalogue;
 let result = [];
 let showing = 0;
 
@@ -32,7 +33,11 @@ function nextPage() {
 function search() {
   const inputs = new FormData(form);
   const [lat, lon, radius, magnitude] = ['lat', 'lon', 'radius', 'mag'].map(key => Number(inputs.get(key)));
-  result = records.filter(row => row[4] >= magnitude)
+  const complete = withinCoverage(lat, lon, radius, catalogue.bounds);
+  document.querySelector('#coverage').textContent = complete
+    ? 'This search circle lies inside the downloaded catalogue rectangle.'
+    : 'Partial geographic coverage: this circle extends outside the downloaded rectangle. Counts include events inside the rectangle only.';
+  result = catalogue.records.filter(row => row[4] >= magnitude)
     .map(row => ({row, distance: kilometres(lat, lon, row[2], row[3])}))
     .filter(match => match.distance <= radius);
   showing = 0;
@@ -42,10 +47,10 @@ function search() {
 
 async function loadAndSearch() {
   try {
-    if (!records) {
+    if (!catalogue) {
       const response = await fetch(new URL('../data/community.json', import.meta.url));
       if (!response.ok) throw new Error('Snapshot unavailable');
-      records = (await response.json()).records;
+      catalogue = await response.json();
     }
     search();
   } catch {

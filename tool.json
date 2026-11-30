@@ -1,13 +1,14 @@
 {
   "id": "quakeecho",
   "title": "Quake Echo",
-  "description": "Compare agency estimates of the same Sunshine Coast earthquake and explore where people reported feeling it.",
+  "description": "Search earthquake history around Canadian communities and compare agency estimates and felt reports for the February 2025 Sunshine Coast event.",
   "category": "places",
   "tags": [
-    "BC",
+    "Canada",
     "earthquakes",
-    "Sunshine Coast",
-    "USGS"
+    "felt reports",
+    "USGS",
+    "Sunshine Coast"
   ],
   "icon": "activity",
   "url": "/quakeecho/",
@@ -16,7 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Earthquakes Canada publishes a reviewed event bulletin. USGS supplies its preferred estimate, dated products and public intensity reports.",
+    "detail": "USGS supplies magnitude 3+ events since 2016 in a Canada-centred rectangle, plus public felt reports for an event documented by Earthquakes Canada.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -31,7 +32,24 @@
           ],
           "unit": "reported areas"
         }
+      },
+      {
+        "label": "Community catalogue checked",
+        "url": "https://coolcode.ca/quakeecho/data/community-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "earthquakes"
+        }
       }
     ]
+  },
+  "result_directory": {
+    "path": "community/",
+    "title": "Earthquake history near Canadian communities"
   }
 }

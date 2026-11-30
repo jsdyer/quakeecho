@@ -7,3 +7,14 @@ test('minimum sample and place filters preserve distinct source areas',()=>{
  assert.equal(communities(rows,'',1,'distance')[0].area,'99999');
  assert.equal(communities(rows,'other',1,'reports').length,0);
 });
+
+import {withinCoverage} from '../web/community/coverage.mjs';
+test('warns only when the chosen circle crosses the catalogue rectangle',()=>{
+  const bounds={minlatitude:41,maxlatitude:84,minlongitude:-142,maxlongitude:-50};
+  assert.equal(withinCoverage(49,-123,250,bounds),true);
+  assert.equal(withinCoverage(49,-141,50,bounds),true);
+  assert.equal(withinCoverage(49,-141,100,bounds),false);
+  assert.equal(withinCoverage(83,-90,150,bounds),false);
+  assert.equal(withinCoverage(41.1,-93,20,bounds),false);
+  assert.equal(withinCoverage(80,-52,50,bounds),false);
+});
