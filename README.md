@@ -32,3 +32,5 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 <!-- /schedule-reliability -->
 
 Run `python scripts/community_catalog.py` for the monthly USGS snapshot and `python scripts/build.py` to regenerate all community results and their sitemap.
+
+Each page shares its own canonical URL, title and description. The two preview images are dated examples captured from the real charts. Community pages use a labelled Langley example. To update the images, serve the built site at `http://127.0.0.1:8000/`, run `python scripts/previews.py` with the browser test dependencies installed, inspect the PNGs, then rebuild.

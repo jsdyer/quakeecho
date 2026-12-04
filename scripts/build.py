@@ -7,6 +7,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from social import add_previews
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -67,6 +68,7 @@ def build(root=ROOT):
         if (stage / 'data/community.json').exists():
             from community_pages import render
             render(stage)
+        add_previews(stage)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

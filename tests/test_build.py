@@ -47,6 +47,22 @@ class BuildTests(unittest.TestCase):
         self.assertIn("2016 (", community)
         self.assertIn("How many earthquakes each year?", community)
 
+    def test_sharing_tags_follow_each_page_and_point_to_real_pngs(self):
+        from social import Head
+        from html import escape
+        build(self.root)
+        site = self.root / "dist"
+        for path in site.rglob("index.html"):
+            source = path.read_text()
+            head = Head()
+            head.feed(source)
+            for key, value in [('url', head.url), ('description', head.description), ('title', head.title)]:
+                self.assertIn(f'property="og:{key}" content="{escape(value)}"', source)
+            self.assertIn('name="twitter:card" content="summary_large_image"', source)
+            name = "history.png" if "/community/" in head.url else "shaking.png"
+            self.assertIn(f'property="og:image" content="https://coolcode.ca/quakeecho/{name}"', source)
+            self.assertEqual((site / name).read_bytes()[16:24], (1200).to_bytes(4, "big") + (630).to_bytes(4, "big"))
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
