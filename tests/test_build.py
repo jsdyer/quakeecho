@@ -34,6 +34,19 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_comparison_and_annual_counts_are_available_without_scripts(self):
+        build(self.root)
+        site = self.root / "dist"
+        self.assertIn("/quakeecho/felt/", (site / "sitemap.xml").read_text())
+        compare = (site / "felt/index.html").read_text()
+        self.assertIn("?area=Vancouver#shaking", compare)
+        rows = {r['city']: r for r in json.loads((site / "data/edition.json").read_text())['areas']}
+        self.assertIn(f"CDI {rows['Sechelt']['intensity']:.1f}", compare)
+        self.assertIn(f"{rows['Vancouver']['reports']:,} responses", compare)
+        community = (site / "community/tofino/index.html").read_text()
+        self.assertIn("2016 (", community)
+        self.assertIn("How many earthquakes each year?", community)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

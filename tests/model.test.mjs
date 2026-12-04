@@ -18,3 +18,12 @@ test('warns only when the chosen circle crosses the catalogue rectangle',()=>{
   assert.equal(withinCoverage(41.1,-93,20,bounds),false);
   assert.equal(withinCoverage(80,-52,50,bounds),false);
 });
+
+import {annualCounts} from '../web/model.mjs';
+test('all matching UTC events count before pagination and empty years remain visible',()=>{
+  const matches=Array.from({length:22},()=>({row:['id','2023-12-31T23:59:59Z']}));
+  matches.push({row:['other','2025-01-01T00:00:00Z']});
+  assert.deepEqual(annualCounts(matches,2023,2025),[
+    {year:2023,count:22},{year:2024,count:0},{year:2025,count:1}
+  ]);
+});

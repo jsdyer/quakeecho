@@ -1,13 +1,34 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Earthquake History Near Canadian Communities and Sunshine Coast Felt Reports · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Sunshine Coast Earthquake Shaking Chart and Canadian Earthquake History · CoolCode</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/quakeecho/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="lead">{{DESCRIPTION}}</p><p><a href="./community/">Search earthquake history near a Canadian community</a></p><p class="meta" id="meta"></p>
+<main id="main"><h1>{{TITLE}}</h1><p><a href="./community/">Search earthquake history near a Canadian community</a></p>
 <p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
-<div class="controls"><label>Find a reported area<input type="search" id="place" autocomplete="off"></label><label>Sort communities<select id="sort"></select></label><label>Minimum responses<select id="minimum"></select></label></div>
-<section><h2>Two estimates of one earthquake</h2><p class="finding" id="result"></p><div class="table" id="agency"></div><p>Each agency uses its own observations, processing and solution. A magnitude describes the earthquake as a whole. Community decimal intensity (CDI) describes reported shaking at a place.</p></section>
-<section><h2>Where people felt it</h2><p id="places" aria-live="polite"></p><div class="table" id="rows"></div><p>These are voluntary responses. USGS groups some by city and others by ZIP code. The regional summary can omit reports that do not resolve to a published area.</p></section>
-<section><h2>Which record changed?</h2><div class="table" id="updates"></div><p>These timestamps describe the currently published source products. Earlier versions may have been replaced. The Canadian archival bulletin does not give an event-specific revision time.</p><p class="sources"><a href="https://earthquakescanada.nrcan.gc.ca/" id="ca">Canadian event bulletin ↗</a><a href="https://earthquake.usgs.gov/" id="us">USGS event ↗</a><a href="https://earthquake.usgs.gov/" id="dyfi">Community intensity table ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=quakeecho" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<section id="shaking">
+<p class="eyebrow">Sunshine Coast · February 21, 2025</p>
+<h2>Where did the shaking feel strongest?</h2>
+<p id="contrast"></p><p>Each circle is one reporting area. Higher means stronger reported shaking. Farther right means farther from the epicentre. Larger circles mean more responses.</p>
+<div class="switches" aria-label="Highlight a community"><strong>Find a circle</strong>
+<button data-city="Sechelt">Sechelt</button><button data-city="Vancouver">Vancouver</button><button data-city="Victoria">Victoria</button>
+<a href="./felt/">Compare places side by side</a></div>
+<div class="range"><label>Distance shown<select id="range"><option value="near">Within 150 km</option><option value="all">All distances</option></select></label><span id="sample"></span></div>
+<div id="chart" hidden>
+<svg id="plot" role="img" aria-label="Reported shaking by distance. Choose a circle or use the area list for exact values."></svg>
+<div class="readout" aria-live="polite" aria-atomic="true"><div><strong id="area-name"></strong><small id="area-source"></small></div><div><strong id="intensity"></strong>Intensity (CDI)</div><div><strong id="distance"></strong>Distance</div><div><strong id="responses"></strong>Responses</div></div>
+<label class="picker">Select a circle on the chart or choose an area here<select id="inspect"></select></label>
+</div>
+<div class="controls"><label>Find a reported area<input type="search" id="place" autocomplete="off" placeholder="City or ZIP code"></label><label>Minimum responses<select id="minimum"></select></label><label>Sort areas<select id="sort"></select></label><button id="reset">Reset chart</button></div>
+<p id="places" aria-live="polite"></p>
+<p class="note">Community decimal intensity (CDI) summarizes what people reported feeling in each area. Try a minimum of 100 responses to see which readings have more submissions. Small circles have a minimum size for visibility. Overlapping areas are available in the list.</p>
+<details><summary>See the exact values for all matching areas</summary><div class="table" id="rows"></div></details>
+<p>USGS groups voluntary responses by locality or ZIP code. Some event responses have no published area. The number of submissions also depends on how many people live nearby and choose to report.</p>
+</section>
+<section><h2>How deep was the earthquake?</h2><p class="finding" id="result"></p>
+<p>Magnitude estimates the size of the whole earthquake. The agencies also estimated different depths for its origin. Both depth markers below use the same scale, measured down from the surface.</p>
+<div class="depths" id="depths"></div>
+<div class="table" id="agency"></div></section>
+<section><h2>How often do earthquakes happen nearby?</h2><p>Choose a community to see annual counts of magnitude 3+ earthquakes within 250 km. Select a year to explore individual events.</p><p class="switches"><a href="./community/tofino/">Tofino</a><a href="./community/whitehorse/">Whitehorse</a><a href="./community/halifax/">Halifax</a><a href="./community/">All community histories</a></p></section>
+<section><h2>Which record changed?</h2><div class="table" id="updates"></div><p>These timestamps describe the currently published source products. Earlier versions may have been replaced. The Canadian archival bulletin does not give an event-specific revision time.</p><p class="sources"><a href="https://earthquakescanada.nrcan.gc.ca/" id="ca">Canadian event bulletin ↗</a><a href="https://earthquake.usgs.gov/" id="us">USGS event ↗</a><a href="https://earthquake.usgs.gov/" id="dyfi">Community intensity table ↗</a></p></section></main><footer><p class="meta" id="meta"></p>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=quakeecho" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

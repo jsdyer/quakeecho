@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import os
 import shutil
 import tempfile
@@ -17,6 +18,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    rows = {r['city']: r for r in json.loads((ROOT / "dist/data/edition.json").read_text())['areas']}
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
@@ -32,18 +34,44 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator('#loading').wait_for(state='hidden')
                 assert '4.7 Mw' in page.locator('#result').inner_text()
+                assert page.locator('#area-name').inner_text() == 'Sechelt'
+                assert page.locator('#intensity').inner_text() == f"{rows['Sechelt']['intensity']:.1f}"
+                page.locator('.dot').filter(has_text='Victoria ·').first.dispatch_event('click')
+                assert page.locator('#area-name').inner_text() == 'Victoria'
+                near = page.locator('.dot').count()
+                page.locator('[data-city=Vancouver]').click()
+                assert page.locator('#responses').inner_text() == f"{rows['Vancouver']['reports']:,}"
+                page.locator('#range').select_option('all')
+                assert page.locator('.dot').count() > near
+                page.locator('#inspect').select_option(index=2)
+                assert page.locator('#pin').text_content() == page.locator('#area-name').inner_text()
+                page.locator('#reset').click()
+                page.locator('details summary').click()
                 page.locator('#place').fill('Sechelt')
                 assert 'Sechelt' in page.locator('#rows').inner_text()
                 page.locator('#place').fill('zzzz-never')
                 assert '0 matching' in page.locator('#places').inner_text()
                 page.locator('#place').fill('');page.locator('#minimum').select_option('100')
                 assert page.locator('#rows tbody tr').count() > 0
+                page.locator('#reset').click()
+                page.locator('details summary').click()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator('a[href="./felt/"]').click()
+                assert page.locator('.pair').count() >= 5
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.get_by_role("link",name="Vancouver",exact=True).click()
+                expect(page.locator('#area-name')).to_have_text('Vancouver')
                 page.get_by_role("link",name="Search earthquake history near a Canadian community").click()
                 expect(page.locator("#coverage")).to_contain_text("lies inside")
+                page.locator('#years button').first.click()
+                expect(page.locator('#year-detail')).to_contain_text('2016')
+                assert all(value.startswith("2016") for value in page.locator("tbody a").all_text_contents())
+                page.locator('#all-years').click()
+                expect(page.locator('#year-detail')).to_contain_text('All years')
+                page.screenshot(path=str(screenshots / "annual.png"),full_page=True)
                 page.locator("[name=lon]").fill("-142")
                 page.get_by_role("button",name="Search catalogue").click()
                 expect(page.locator("#coverage")).to_contain_text("Partial geographic coverage")

@@ -1,6 +1,8 @@
 """Render community results from the same records and distance model as the browser."""
 import json
 from html import escape
+from collections import Counter
+from felt_pages import render_felt
 from math import asin, cos, radians, sin, sqrt
 from pathlib import Path
 from urllib.parse import quote
@@ -34,6 +36,7 @@ def render(stage):
     summary = {key: data[key] for key in ['checked_at', 'count', 'start', 'minimum_magnitude', 'bounds']}
     (stage / "data/community-status.json").write_text(json.dumps(summary, indent=2) + "\n")
     through = data['checked_at'][:10]
+    render_felt(stage, BASE)
     routes = ['community/'] + ['community/'+k+'/' for k in PLACES]
     for route in routes:
         root = '../' * route.count('/')
@@ -43,7 +46,10 @@ def render(stage):
         selected = [(r, distance(lat, lon, r[2], r[3])) for r in data['records']]
         selected = [(r, d) for r,d in selected if d <= RADIUS]
         title = f'Earthquake history near {place}' if route != 'community/' else 'Earthquake history near Canadian communities'
-        summary = f'USGS lists {len(selected):,} earthquakes of magnitude 3 or higher within 250 km of {place} from January 2016 through {through}.'
+        summary = f'Chart annual counts for {len(selected):,} USGS earthquakes of magnitude 3 or higher within 250 km of {place} from January 2016 through {through}.'
+        counts = Counter(row[1][:4] for row, _ in selected)
+        years = range(int(data['start'][:4]), int(through[:4])+1)
+        annual = ', '.join(f'{year} ({counts[str(year)]})' for year in years)
         static_rows = ''.join(table_row(r,d) for r,d in selected[:20])
         page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(summary)}"><link rel="canonical" href="{BASE}{route}">
@@ -54,7 +60,12 @@ def render(stage):
 <label>Longitude<input name="lon" type="number" step="any" min="{data['bounds']['minlongitude']}" max="{data['bounds']['maxlongitude']}" value="{lon}" required></label>
 <label>Radius in km<input name="radius" type="number" step="1" min="1" max="1000" value="250" required></label>
 <label>Minimum magnitude<input name="mag" type="number" step="0.1" min="3" max="10" value="3" required></label><button>Search catalogue</button></form>
-<h2>Recent matching earthquakes</h2><p id="coverage" aria-live="polite"></p><p id="status" role="status">{len(selected):,} events. Showing the latest {min(20,len(selected))}.</p>
+<p id="coverage" aria-live="polite"></p>
+<section class="annual"><h2>How many earthquakes each year?</h2>
+<p id="annual-summary">{escape(summary)}</p><p>Select a year to see its largest magnitude and browse its events below. Bar height shows the number of matching earthquakes in each UTC year.</p>
+<div id="years" class="year-grid">{annual}</div><p class="note">* The final year runs through the catalogue check on {through}. Counts include only events in this snapshot.</p>
+<button type="button" id="all-years">All years</button><p id="year-detail" aria-live="polite"></p></section>
+<h2>Recent matching earthquakes</h2><p id="status" role="status">{len(selected):,} events. Showing the latest {min(20,len(selected))}.</p>
 <div class="table"><table><thead><tr><th>UTC date</th><th>Magnitude</th><th>Distance (km)</th><th>Depth (km)</th><th>Felt reports</th><th>USGS location</th></tr></thead><tbody>{static_rows}</tbody></table></div>
 <button type="button" hidden id="more">Show more events</button>
 <h2>What the search covers</h2><p>Distances use the epicentre and the selected point. This monthly snapshot covers 41–84° N and 142–50° W, including adjoining US and offshore areas. A circle crossing those bounds has partial coverage. Smaller events and events absent from the USGS catalogue fall outside this search.</p>
@@ -63,4 +74,4 @@ def render(stage):
         folder = stage / route
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'index.html').write_text(page)
-    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{r}</loc></url>' for r in ['',*routes])+'</urlset>\n')
+    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{r}</loc></url>' for r in ['','felt/',*routes])+'</urlset>\n')

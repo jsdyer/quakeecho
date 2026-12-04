@@ -1,14 +1,18 @@
 {
   "id": "quakeecho",
   "title": "Quake Echo",
-  "description": "Search earthquake history around Canadian communities and compare agency estimates and felt reports for the February 2025 Sunshine Coast event.",
+  "description": "Explore shaking by distance for the 2025 Sunshine Coast earthquake and chart annual earthquake counts near Canadian communities.",
   "category": "places",
   "tags": [
     "Canada",
     "earthquakes",
     "felt reports",
     "USGS",
-    "Sunshine Coast"
+    "Sunshine Coast",
+    "earthquake charts",
+    "Sechelt",
+    "Vancouver",
+    "shaking intensity"
   ],
   "icon": "activity",
   "url": "/quakeecho/",
@@ -17,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "USGS supplies magnitude 3+ events since 2016 in a Canada-centred rectangle, plus public felt reports for an event documented by Earthquakes Canada.",
+    "detail": "USGS supplies community shaking reports and a regional magnitude 3+ catalogue since 2016. Compare the Sunshine Coast event with the Earthquakes Canada bulletin.",
     "cadence": "Monthly",
     "probes": [
       {
