@@ -1,8 +1,21 @@
-export function communities(areas,term,min,sort){
-  const query=term.trim().toLocaleLowerCase('en-CA');
+export function country(r){
+  if(/, Canada$/i.test(r.area))return 'ca';
+  return /^\d{5}$/.test(r.area)?'us':'';
+}
+
+export function areaLabel(r){
+  return country(r)==='us' ? [r.district,'U.S. ZIP '+r.area].filter(Boolean).join(' · ') : r.area;
+}
+
+export const postalQuery=term=>/^[a-z]\d[a-z](?:[ -]?\d[a-z]\d)?$/i.test(term.trim());
+const normalize=s=>s.toLowerCase().replace(/british columbia/g,'bc').replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
+
+export function communities(areas,term,min,sort,region=''){
+  const query=normalize(term);
   const key=sort==='intensity'?'intensity':sort==='distance'?'distance':'reports';
   const order=sort==='distance'?1:-1;
-  return areas.filter(r=>r.reports>=min && [r.area,r.city,r.district].join(' ').toLocaleLowerCase('en-CA').includes(query))
+  return areas.filter(r=>r.reports>=min && (!region||country(r)===region) &&
+      [r.area,[r.city,r.district,r.area].join(' ')].some(value=>normalize(value).includes(query)))
     .sort((a,b)=>(a[key]-b[key])*order || a.area.localeCompare(b.area));
 }
 

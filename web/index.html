@@ -13,6 +13,7 @@
 <p id="contrast"></p><p>Each circle is one reporting area. Higher means stronger reported shaking. Farther right means farther from the epicentre. Larger circles mean more responses.</p>
 <div class="switches" aria-label="Highlight a community"><strong>Find a circle</strong>
 <button data-city="Sechelt">Sechelt</button><button data-city="Vancouver">Vancouver</button><button data-city="Victoria">Victoria</button>
+<button data-city="Walnut Grove">Walnut Grove</button><button data-city="Point Roberts">Point Roberts, WA</button>
 <a href="./felt/">Compare places side by side</a></div>
 <div class="range"><label>Distance shown<select id="range"><option value="near">Within 150 km</option><option value="all">All distances</option></select></label><span id="sample"></span></div>
 <div id="chart" hidden>
@@ -20,11 +21,12 @@
 <div class="readout" aria-live="polite" aria-atomic="true"><div><strong id="area-name"></strong><small id="area-source"></small></div><div><strong id="intensity"></strong>Intensity (CDI)</div><div><strong id="distance"></strong>Distance</div><div><strong id="responses"></strong>Responses</div></div>
 <label class="picker">Select a circle on the chart or choose an area here<select id="inspect"></select></label>
 </div>
-<div class="controls"><label>Find a reported area<input type="search" id="place" autocomplete="off" placeholder="City or ZIP code"></label><label>Minimum responses<select id="minimum"></select></label><label>Sort areas<select id="sort"></select></label><button id="reset">Reset chart</button></div>
+<p class="note" id="area-help">Search Canada by town or neighbourhood. USGS publishes no Canadian postal codes for this event. U.S. reports also accept a ZIP code such as 98281 for Point Roberts.</p>
+<div class="controls"><label>Community or U.S. ZIP<input type="search" id="place" autocomplete="off" placeholder="e.g. Walnut Grove" aria-describedby="area-help"></label><label>Country<select id="country"><option value="">Both countries</option><option value="ca">Canada</option><option value="us">United States</option></select></label><label>Minimum responses<select id="minimum"></select></label><label>Sort areas<select id="sort"></select></label><button id="reset">Reset chart</button></div>
 <p id="places" aria-live="polite"></p>
 <p class="note">Community decimal intensity (CDI) summarizes what people reported feeling in each area. Try a minimum of 100 responses to see which readings have more submissions. Small circles have a minimum size for visibility. Overlapping areas are available in the list.</p>
 <details><summary>See the exact values for all matching areas</summary><div class="table" id="rows"></div></details>
-<p>USGS groups voluntary responses by locality or ZIP code. Some event responses have no published area. The number of submissions also depends on how many people live nearby and choose to report.</p>
+<p>Some event responses have no published area. The number of submissions also depends on how many people live nearby and choose to report.</p>
 </section>
 <section><h2>How deep was the earthquake?</h2><p class="finding" id="result"></p>
 <p>Magnitude estimates the size of the whole earthquake. The agencies also estimated different depths for its origin. Both depth markers below use the same scale, measured down from the surface.</p>

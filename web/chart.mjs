@@ -1,5 +1,7 @@
 import {el,fmt,options} from './ui.mjs';
 
+import {areaLabel,country} from './model.mjs';
+
 const ns='http://www.w3.org/2000/svg';
 function mark(parent,tag,attrs,text){
   const node=document.createElementNS(ns,tag);
@@ -8,7 +10,7 @@ function mark(parent,tag,attrs,text){
   parent.append(node);
   return node;
 }
-const name=r=>r.district ? r.city+' · '+r.area : r.city || r.area;
+const name=r=>country(r)==='us' ? r.city+' · ZIP '+r.area : r.city || r.area;
 const description=r=>name(r)+' · '+r.distance+' km · CDI '+r.intensity.toFixed(1)+' · '+fmt(r.reports,0)+' responses'+(r.suspect?' · flagged':'');
 export function makePlot(all){
   const svg=el('plot'), picker=el('inspect');
@@ -50,7 +52,7 @@ export function makePlot(all){
     el('intensity').textContent=r.intensity.toFixed(1);
     el('distance').textContent=fmt(r.distance,1)+' km';
     el('responses').textContent=fmt(r.reports,0);
-    el('area-source').textContent=r.area;
+    el('area-source').textContent=areaLabel(r);
     for(const button of document.querySelectorAll('[data-city]')) button.setAttribute('aria-pressed',String(button.dataset.city===r.city));
   }
   function draw(){

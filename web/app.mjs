@@ -1,5 +1,5 @@
 import {el,fmt,options,source,table,start} from './ui.mjs';
-import {communities} from './model.mjs';
+import {communities,areaLabel,postalQuery} from './model.mjs';
 import {makePlot} from './chart.mjs';
 start(data=>{
   options('sort',[['reports','Most responses'],['intensity','Highest reported intensity'],['distance','Nearest first']]);
@@ -24,22 +24,27 @@ start(data=>{
   if(sechelt&&van&&sechelt.intensity>van.intensity&&van.reports>sechelt.reports) el('contrast').textContent='Sechelt reported stronger shaking (CDI '+sechelt.intensity+') than Vancouver (CDI '+van.intensity+'), even though Vancouver supplied '+fmt(van.reports,0)+' responses and Sechelt supplied '+fmt(sechelt.reports,0)+'.';
   function filter(city){
     const near=el('range').value==='near';
-    const rows=communities(data.areas,el('place').value,Number(el('minimum').value),el('sort').value)
+    const rows=communities(data.areas,el('place').value,Number(el('minimum').value),el('sort').value,el('country').value)
       .filter(r=>!near||r.distance<=150);
     el('sample').textContent=rows.length+' of '+data.areas.length+' areas shown';
     plot(rows,near,city);
     const count=rows.reduce((n,r)=>n+r.reports,0);
     el('places').textContent=fmt(rows.length,0)+' matching areas out of '+data.areas.length+' · '+fmt(count,0)+' responses shown · '+fmt(data.reports,0)+' in the full USGS event'+(rows.length?'':'. Try all distances or fewer filters.');
-    table('rows',['USGS area or ZIP','Community','Responses','Intensity (CDI)','Distance (km)'],rows.map(r=>[r.area,r.city,fmt(r.reports,0),r.intensity.toFixed(1)+(r.suspect?' · flagged':''),r.distance]));
+    if(rows.length===1){
+      const r=rows[0];
+      el('places').textContent=r.city+' · '+fmt(r.reports,0)+' responses · CDI '+r.intensity.toFixed(1)+' · '+r.distance+' km from the epicentre'+(r.suspect?' · flagged by USGS':'');
+    }
+    if(!rows.length && postalQuery(el('place').value)) el('places').textContent='This looks like a Canadian postal code. Try your town or neighbourhood instead, or choose a community above.';
+    table('rows',['Community','Reporting area','Responses','Intensity (CDI)','Distance (km)'],rows.map(r=>[r.city,areaLabel(r),fmt(r.reports,0),r.intensity.toFixed(1)+(r.suspect?' · flagged':''),r.distance]));
   }
   function example(city){
-    el('place').value='';el('minimum').value='1';el('sort').value='reports';
+    el('place').value='';el('country').value='';el('minimum').value='1';el('sort').value='reports';
     el('range').value=data.areas.some(r=>r.city===city&&r.distance>150)?'all':'near';
     filter(city);
   }
   for(const button of document.querySelectorAll('[data-city]')) button.onclick=()=>example(button.dataset.city);
   el('reset').onclick=()=>example('Sechelt');
   el('place').oninput=()=>{if(el('place').value)el('range').value='all';filter();};
-  for(const id of ['sort','minimum','range'])el(id).onchange=()=>filter();
+  for(const id of ['sort','minimum','range','country'])el(id).onchange=()=>filter();
   example(new URLSearchParams(location.search).get('area')||'Sechelt');
 });
