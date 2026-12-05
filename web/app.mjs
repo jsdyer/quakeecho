@@ -19,6 +19,16 @@ start(data=>{
     const track=document.createElement('div');track.append(marker);panel.append(track);
     el('depths').append(panel);
   }
+  const compact=matchMedia('(max-width:760px)');
+  const toggle=el('toggle-filters'), panel=el('area-filters');
+  function showFilters(open){
+    toggle.hidden=!compact.matches;
+    panel.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  toggle.onclick=()=>showFilters(panel.hidden);
+  compact.addEventListener('change',()=>showFilters(!compact.matches));
+  showFilters(!compact.matches);
   const plot=makePlot(data.areas);
   const sechelt=data.areas.find(r=>r.city==='Sechelt'),van=data.areas.find(r=>r.city==='Vancouver');
   if(sechelt&&van&&sechelt.intensity>van.intensity&&van.reports>sechelt.reports) el('contrast').textContent='Sechelt reported stronger shaking (CDI '+sechelt.intensity+') than Vancouver (CDI '+van.intensity+'), even though Vancouver supplied '+fmt(van.reports,0)+' responses and Sechelt supplied '+fmt(sechelt.reports,0)+'.';

@@ -53,8 +53,8 @@ def render(stage):
         static_rows = ''.join(table_row(r,d) for r,d in selected[:20])
         page = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(summary)}"><link rel="canonical" href="{BASE}{route}">
-<link rel="stylesheet" href="{root}style.css"><script type="module" src="{root}community/search.mjs"></script></head>
-<body><header><a href="{root}">Quake Echo</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main><h1>{escape(title)}</h1>
+<meta name="theme-color" content="#20284c"><link rel="icon" type="image/svg+xml" href="{root}echo.svg"><link rel="stylesheet" href="{root}style.css"><script type="module" src="{root}community/search.mjs"></script></head>
+<body><header><a href="{root}">Quake Echo</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main><h1><img class="mark" src="{root}echo.svg" alt="" width="72" height="72">{escape(title)}</h1>
 <p class="lead">{escape(summary)}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · Searches stay on this device</small></p><nav aria-label="Saved communities">{nav}</nav>
 <h2>Find events near a point</h2><form class="controls"><label>Latitude<input name="lat" type="number" step="any" min="{data['bounds']['minlatitude']}" max="{data['bounds']['maxlatitude']}" value="{lat}" required></label>
 <label>Longitude<input name="lon" type="number" step="any" min="{data['bounds']['minlongitude']}" max="{data['bounds']['maxlongitude']}" value="{lon}" required></label>

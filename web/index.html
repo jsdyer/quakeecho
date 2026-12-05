@@ -1,28 +1,37 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Sunshine Coast Earthquake Shaking Chart and Canadian Earthquake History · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="theme-color" content="#20284c"><link rel="icon" type="image/svg+xml" href="./echo.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/quakeecho/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p><a href="./community/">Search earthquake history near a Canadian community</a></p>
+<main id="main"><h1><img class="mark" src="./echo.svg" alt="" width="72" height="72">{{TITLE}}</h1><p><a href="./community/">Search earthquake history near a Canadian community</a></p>
 <p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
 <section id="shaking">
 <p class="eyebrow">Sunshine Coast · February 21, 2025</p>
 <h2>Where did the shaking feel strongest?</h2>
-<p id="contrast"></p><p>Each circle is one reporting area. Higher means stronger reported shaking. Farther right means farther from the epicentre. Larger circles mean more responses.</p>
+<p id="contrast"></p><p>Each circle represents a reporting area. Higher circles mean stronger shaking, larger circles mean more responses, and distance increases to the right.</p>
 <div class="switches" aria-label="Highlight a community"><strong>Find a circle</strong>
 <button data-city="Sechelt">Sechelt</button><button data-city="Vancouver">Vancouver</button><button data-city="Victoria">Victoria</button>
 <button data-city="Walnut Grove">Walnut Grove</button><button data-city="Point Roberts">Point Roberts, WA</button>
 <a href="./felt/">Compare places side by side</a></div>
-<div class="range"><label>Distance shown<select id="range"><option value="near">Within 150 km</option><option value="all">All distances</option></select></label><span id="sample"></span></div>
+<div class="workspace"><div class="filters"><button id="toggle-filters" hidden aria-controls="area-filters" aria-expanded="true">Search and filter areas</button>
+<div id="area-filters"><p class="note" id="area-help">Use a town or neighbourhood in Canada. U.S. reports also accept ZIP codes, such as 98281.</p>
+<div class="controls"><label>Community or U.S. ZIP<input type="search" id="place" autocomplete="off" placeholder="e.g. Walnut Grove" aria-describedby="area-help"></label><label>Country<select id="country"><option value="">Both countries</option><option value="ca">Canada</option><option value="us">United States</option></select></label><label>Minimum responses<select id="minimum"></select></label><label>Sort areas<select id="sort"></select></label><button id="reset">Reset chart</button></div>
+<div class="range"><label>Distance shown<select id="range"><option value="near">Within 150 km</option><option value="all">All distances</option></select></label></div></div><span id="sample"></span>
+</div>
 <div id="chart" hidden>
+<div class="highlights" aria-label="Explore the visible areas">
+<strong>Among these areas</strong>
+<button id="strongest" type="button">Highest CDI</button>
+<button id="most" type="button">Most responses</button>
+<button id="nearest" type="button">Nearest</button>
+</div>
 <svg id="plot" role="img" aria-label="Reported shaking by distance. Choose a circle or use the area list for exact values."></svg>
 <div class="readout" aria-live="polite" aria-atomic="true"><div><strong id="area-name"></strong><small id="area-source"></small></div><div><strong id="intensity"></strong>Intensity (CDI)</div><div><strong id="distance"></strong>Distance</div><div><strong id="responses"></strong>Responses</div></div>
 <label class="picker">Select a circle on the chart or choose an area here<select id="inspect"></select></label>
 </div>
-<p class="note" id="area-help">Search Canada by town or neighbourhood. USGS publishes no Canadian postal codes for this event. U.S. reports also accept a ZIP code such as 98281 for Point Roberts.</p>
-<div class="controls"><label>Community or U.S. ZIP<input type="search" id="place" autocomplete="off" placeholder="e.g. Walnut Grove" aria-describedby="area-help"></label><label>Country<select id="country"><option value="">Both countries</option><option value="ca">Canada</option><option value="us">United States</option></select></label><label>Minimum responses<select id="minimum"></select></label><label>Sort areas<select id="sort"></select></label><button id="reset">Reset chart</button></div>
+</div>
 <p id="places" aria-live="polite"></p>
 <p class="note">Community decimal intensity (CDI) summarizes what people reported feeling in each area. Try a minimum of 100 responses to see which readings have more submissions. Small circles have a minimum size for visibility. Overlapping areas are available in the list.</p>
 <details><summary>See the exact values for all matching areas</summary><div class="table" id="rows"></div></details>

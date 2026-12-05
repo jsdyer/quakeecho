@@ -61,3 +61,40 @@ button[aria-pressed=true]{background:#174f53;color:white;border-color:#174f53}
 #plot .reference{font-weight:650;fill:#174f53;paint-order:stroke;stroke:var(--panel);stroke-width:4;pointer-events:none}
 #contrast{font-size:1.1rem;max-width:80ch}
 body[data-tool-id] h1{margin-top:.32em}
+
+/* Keep the event controls next to the plot while a reader explores the reports. */
+:root{--ink:#20284c;--paper:#f4f6fb;--panel:#fff;--muted:#465471;--line:#c4cede;--accent:#314d83}
+header{border-bottom:2px solid var(--ink);padding:.8rem 0;gap:1rem}
+h1{display:flex;align-items:center;gap:.25em;font:750 clamp(1.85rem,4vw,3.8rem)/1.08 system-ui,sans-serif;letter-spacing:-.045em;margin:.48em 0 .24em;overflow-wrap:anywhere}
+.mark{width:1.2em;height:1.2em;flex:none}
+body[data-tool-id] h1{font-size:clamp(2.45rem,6vw,4.5rem)}
+body[data-tool-id] h1+p{margin:.5rem 0 1rem;font-weight:600}
+.eyebrow{font-family:ui-monospace,monospace;color:#934217}
+#contrast{margin-bottom:.45rem}
+#contrast+p{margin-top:0;max-width:86ch;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,3.5fr);gap:1rem;align-items:start}
+.filters{background:#e5ebf6;padding:.9rem;border-top:4px solid #334675}
+.filters .note{font-size:.87rem;margin:0 0 .6rem}
+.filters .controls{padding:0;border:none;background:none;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+.filters .range label,.filters .range select{display:block;width:100%}
+.filters .range{margin-bottom:0}
+.highlights{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem;font-size:.9rem}
+.highlights button{padding:.35rem .55rem}
+#chart,.annual,.compare{border-top:4px solid #147672}
+.readout{background:#20284c;color:#fff;border-radius:.35rem}
+.readout strong{color:#8ce9da}
+button[aria-pressed=true]{background:#20284c;border-color:#20284c}
+@media(max-width:760px){
+ .workspace{display:flex;flex-direction:column}
+ .workspace>*{width:100%}
+ .filters .controls{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.94rem}
+ .filters input,.filters select{font-size:1rem;padding:.42rem .24rem}
+ .filters .controls label:first-child{grid-column:1/-1}
+ .filters .range label,.filters .range select{width:auto;display:inline-block}
+ .filters .note{margin-bottom:.4rem}
+ .mark{width:1.05em;height:1.05em}
+}
+#sample{display:block;margin-top:.5rem;font-size:.9rem}
+#toggle-filters{width:100%;font-weight:650}
+#toggle-filters::after{content:" ＋"}
+#toggle-filters[aria-expanded=true]::after{content:" −"}

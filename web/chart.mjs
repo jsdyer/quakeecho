@@ -85,12 +85,19 @@ export function makePlot(all){
     mark(svg,'text',{id:'pin'});
     select(selected);
   }
+  // Resolve ties in the current sort order, keeping all matching areas on the plot.
+  for(const [id,key,direction] of [['strongest','intensity',1],['most','reports',1],['nearest','distance',-1]]){
+    el(id).onclick=()=>{
+      if(rows.length) select(rows.reduce((best,r)=>direction*(r[key]-best[key])>0?r:best));
+    };
+  }
   picker.onchange=()=>select(rows.find(r=>r.area===picker.value));
   new ResizeObserver(draw).observe(svg);
   return (next,zoom,city)=>{
     rows=next;near=zoom;
     selected=rows.find(r=>r.city===city) || (rows.includes(selected)?selected:rows[0]);
     el('chart').hidden=!rows.length;
+    if(!rows.length) for(const button of document.querySelectorAll('[data-city]')) button.setAttribute('aria-pressed','false');
     options('inspect',rows.map(r=>[r.area,description(r)]));
     draw();
   };

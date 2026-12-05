@@ -31,9 +31,9 @@ def render_felt(stage, base):
     (folder / 'index.html').write_text(f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Quake Echo</title><meta name="description" content="{escape(summary)}">
-<link rel="canonical" href="{base}felt/"><link rel="stylesheet" href="../style.css"></head>
+<link rel="canonical" href="{base}felt/"><meta name="theme-color" content="#20284c"><link rel="icon" type="image/svg+xml" href="../echo.svg"><link rel="stylesheet" href="../style.css"></head>
 <body><header><a href="../">Quake Echo</a><a href="../community/">Community histories</a></header>
-<main><p class="eyebrow">Sunshine Coast · February 21, 2025</p><h1>{title}</h1>
+<main><p class="eyebrow">Sunshine Coast · February 21, 2025</p><h1><img class="mark" src="../echo.svg" alt="" width="72" height="72">{title}</h1>
 <p class="lead">{escape(summary)}</p>
 <p>The places run from nearest to farthest from the epicentre. Choose a name to locate it on the interactive chart.</p>
 <div class="compare">{''.join(bars)}</div>

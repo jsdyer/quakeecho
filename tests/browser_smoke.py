@@ -18,7 +18,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    rows = {r['city']: r for r in json.loads((ROOT / "dist/data/edition.json").read_text())['areas']}
+    areas = json.loads((ROOT / "dist/data/edition.json").read_text())['areas']
+    rows = {r["city"]: r for r in areas}
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
@@ -43,6 +44,11 @@ def main():
                 assert page.locator('#responses').inner_text() == f"{rows['Vancouver']['reports']:,}"
                 page.locator('#range').select_option('all')
                 assert page.locator('.dot').count() > near
+                for button, field, best in [("strongest","intensity",max),("most","reports",max),("nearest","distance",min)]:
+                    page.locator("#"+button).click()
+                    selected = page.locator("#inspect").input_value()
+                    selected_row = next(r for r in areas if r["area"] == selected)
+                    assert selected_row[field] == best(r[field] for r in areas)
                 page.locator('#inspect').select_option(index=2)
                 assert page.locator('#pin').text_content() == page.locator('#area-name').inner_text()
                 page.locator('#reset').click()
@@ -71,6 +77,10 @@ def main():
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                expect(page.locator("#area-filters")).to_be_hidden()
+                page.locator("#toggle-filters").click()
+                expect(page.locator("#place")).to_be_visible()
+                page.locator("#toggle-filters").click()
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 page.locator('a[href="./felt/"]').click()
                 assert page.locator('.pair').count() >= 5
