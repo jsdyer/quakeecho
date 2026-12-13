@@ -58,3 +58,13 @@ canvas.signal{height:74px;border:0;background:transparent}
  #player{position:sticky;top:0;z-index:3;box-shadow:0 2px 0 #b6c9c9}
  #summary{font-size:.8rem}
 }
+#channels{padding-top:.65rem;margin-top:.65rem;border-top:1px solid #adcbc5}
+#lag{font-size:.92rem;margin:.5rem 0 0;line-height:1.4}
+.ear:not(:empty){display:inline-block;font-size:.78rem;line-height:1.45;padding:.04rem .35rem;font-weight:700;background:#dceafb;color:#1e425f;border-radius:.25rem}
+.ear.right{background:#f9e2ec;color:#753150}
+@media(max-width:710px){
+ #channels .bar label{flex:1 1 44%;display:grid;font-size:.82rem}
+ #channels .bar select{min-width:0;width:100%;height:2.45rem}
+ #player:has(#channels:not([hidden])){position:static}
+ #channels .bar{font-size:.84rem}
+}

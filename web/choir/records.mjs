@@ -128,10 +128,32 @@ export function processTrace(raw) {
   return {wave, peak: peak / hz, rise: crossing < 0 ? null : crossing / hz};
 }
 
+// A stereo pair only changes routing. No offsets are applied to the traces.
+export function stationPair(raw, available) {
+  const ids = [...available];
+  const [left, right] = String(raw || "").split(",");
+  return left !== right && ids.includes(left) && ids.includes(right)
+    ? [left, right] : [ids[0], ids.at(-1)];
+}
+export function lag(a, b, marker) {
+  return Number.isFinite(a[marker]) && Number.isFinite(b[marker])
+    ? Math.round((b[marker] - a[marker]) * hz) / hz : null;
+}
+export function channels(traces, pair, solo) {
+  if (pair) return pair.map(id => traces.get(id).wave);
+  if (solo) return [traces.get(solo).wave];
+  const mix = new Float32Array(samples);
+  for (const {wave} of traces.values()) {
+    for (let i = 0; i < samples; i++) mix[i] += wave[i] / traces.size;
+  }
+  return [mix];
+}
+
 export function selection(hash) {
   const p = new URLSearchParams(hash.replace(/^#/, ""));
   return {
     event: events.find(e => e.id === p.get("event")) || events[0],
+    ...(p.has("pair") && !p.has("solo") ? {pair:stationPair(p.get("pair"), Object.keys(names))} : {}),
     speed: [8, 16, 32, 64].includes(+p.get("speed")) ? +p.get("speed") : 16,
     solo: Object.hasOwn(names, p.get("solo")) ? p.get("solo") : "",
     time: Math.max(0, Math.min(seconds, +p.get("t") || 0)),

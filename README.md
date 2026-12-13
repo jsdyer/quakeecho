@@ -9,6 +9,10 @@ Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand 
 Choose Listen to hear the Sunshine Coast earthquake at five BC stations. Select Load station recordings, then play all stations or solo one. Use Rise and Peak to move the shared clock, then switch to the Orcas Island earthquake to see how the order changes.
 <!-- /coolcode:guide -->
 
+## Compare station recordings
+
+[Try Vancouver and Tofino in stereo](https://coolcode.ca/quakeecho/choir/#event=coast&pair=QEPB,TOFB&speed=8). Load the recordings, then play from the first rise. Choose any two complete recordings and swap ears while the audio plays. The pink and blue channel labels identify the traces even when listening through a single speaker. The clock remains aligned to the event, while the player reports the measured gap and the shorter gap you hear. Rise means a local threshold crossing. A station can peak before another station despite crossing its own threshold later. Interpret the displayed hundredths as the sampling interval, without inferring a precise wave arrival or speed. This uses the same single archive request. The shared URL fragment includes the two station codes.
+
 ## Data and interpretation
 
 This reviewed cross-border case pairs the [Canadian archival bulletin](https://earthquakescanada.nrcan.gc.ca/recent/2025/20250221.2126/index-en.php) for the Sunshine Coast event of February 21, 2025 with [USGS event us7000pfbs](https://earthquake.usgs.gov/earthquakes/eventpage/us7000pfbs). The importer validates their origin times, reads the Canadian magnitude, type and depth, and displays the preferred USGS solution. Each currently published USGS origin and the DYFI public-response product carries its own update timestamp. The generic footer date in the Canadian bulletin does not date its solution. The USGS community table groups voluntary responses by Canadian locality or U.S. ZIP code. CDI describes reported effects, while magnitude estimates source size. Coverage and self-selection affect the distribution. Rechecking this reviewed event can pick up revisions. An additional event requires an individually verified match.

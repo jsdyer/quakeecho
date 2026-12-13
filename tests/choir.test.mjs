@@ -79,3 +79,23 @@ test("limit archive requests to reviewed windows and validate link inputs", () =
   assert.deepEqual(selection("#event=bad&solo=constructor&speed=-5&t=oops"), {event:events[0],time:0,solo:"",speed:16});
   assert.deepEqual(selection("#event=orcas&solo=HNYB&speed=8&t=9"), {event:events[1],time:9,solo:"HNYB",speed:8});
 });
+
+import { stationPair, lag, channels } from '../web/choir/records.mjs';
+test("stereo keeps both recordings aligned and honours the selected ear", () => {
+  const stations = new Map([
+    ["PGC",{wave:Float32Array.of(0,1,0),rise:15.42,peak:35.5}],
+    ["TOFB",{wave:Float32Array.of(0,0,1),rise:21.75,peak:33.55}],
+  ]);
+  const [a,b] = stations.values();
+  assert.deepEqual(stationPair("PGC,PGC",stations.keys()), ["PGC","TOFB"]);
+  assert.deepEqual(stationPair("HNYB,QEPB",stations.keys()), ["PGC","TOFB"]);
+  const pair = selection("#event=coast&speed=8&pair=TOFB%2CPGC").pair;
+  assert.deepEqual(pair,["TOFB","PGC"]);
+  assert.deepEqual(channels(stations,pair,""),[b.wave,a.wave]);
+  assert.deepEqual(channels(stations,null,"PGC"),[a.wave]);
+  assert.deepEqual(Array.from(channels(stations,null,"")[0].slice(0,3)),[0,.5,.5]);
+  assert.equal(lag(a,b,"rise"),6.33);
+  assert.equal(lag(a,b,"peak"),-1.95);
+  assert.equal(lag(a,{rise:null},"rise"),null);
+  assert.equal(selection("#pair=TOFB,PGC&solo=WSLR").pair,undefined);
+});

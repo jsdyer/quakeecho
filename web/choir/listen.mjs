@@ -1,10 +1,11 @@
-import { duration, events, hz, lead, name, ordered, processTrace, readWindow, samples, seconds, selection, urlFor } from "./records.mjs";
+import { channels, lag, stationPair, duration, events, hz, lead, name, ordered, processTrace, readWindow, samples, seconds, selection, urlFor } from "./records.mjs";
 
 const $ = id => document.getElementById(id);
 const cache = new Map();
 const buttons = [...document.querySelectorAll("[data-case]")];
 const waitKey = "coolcode:quakeecho:archive-request";
-let {event, time, solo, speed} = selection(location.hash);
+let {event, time, solo, speed, pair} = selection(location.hash);
+let lastPair;
 let data, context, volume, source, started, offset, frame, pending = false, lastRequest = 0;
 function element(parent, tag, text, cls) {
   const node = document.createElement(tag);
@@ -60,6 +61,7 @@ async function load() {
 function share() {
   const params = new URLSearchParams({event:event.id, speed, t:time.toFixed(2)});
   if (solo) params.set("solo", solo);
+  if (pair) params.set("pair", pair.join(","));
   $("share").href = "#" + params;
 }
 function clock() {
@@ -97,12 +99,9 @@ function play() {
     volume.gain.value = +$("volume").value / 100;
     // Web Audio only accepts relatively high sample rates. Declaring the
     // samples at 10 kHz then setting playbackRate rescales to 100 Hz × speed.
-    const buffer = context.createBuffer(1, samples, 10000);
-    const mix = buffer.getChannelData(0);
-    const selected = solo ? [data.get(solo)] : [...data.values()];
-    for (const {wave} of selected) {
-      for (let i = 0; i < samples; i++) mix[i] += wave[i] / selected.length;
-    }
+    const tracks = channels(data, pair, solo);
+    const buffer = context.createBuffer(tracks.length, samples, 10000);
+    tracks.forEach((wave,i) => buffer.copyToChannel(wave, i));
     const node = context.createBufferSource();
     node.buffer = buffer;
     node.playbackRate.value = hz * speed / buffer.sampleRate;
@@ -142,15 +141,49 @@ function change(fn) {
 function jump(t) {
   change(() => { time = Math.min(seconds, Math.max(0, t)); });
 }
-function choose(code, selectedSpeed = speed) {
-  change(() => { solo = code; speed = selectedSpeed; });
+function updateStereo() {
+  $("channels").hidden = !pair;
+  $("stereo").setAttribute("aria-pressed", String(!!pair));
+  $("stereo").setAttribute("aria-expanded", String(!!pair));
+  if (!pair) return;
+  const [left,right] = pair;
+  lastPair = pair;
+  $("left-ear").value = left;
+  $("right-ear").value = right;
+  const a = data.get(left), b = data.get(right);
+  const rise = lag(a,b,"rise"), peak = lag(a,b,"peak");
+  function gap(n, marker) {
+    if (n === null) return "A rise is missing";
+    if (!n) return "Both stations " + marker.slice(0,-1) + " together";
+    return name(n > 0 ? left : right) + " " + marker + " " + Math.abs(n).toFixed(2) + " s earlier";
+  }
+  const marker = rise === null ? "peak" : "rise";
+  const compressed = Math.abs(rise ?? peak) / speed;
+  $("lag").textContent = gap(rise,"rises") + ". " + gap(peak,"peaks") + ". At " + speed +
+    "× the " + marker + " gap lasts " + compressed.toFixed(3) + " s.";
+  $("hear-rise").textContent = "Play from first " + marker;
+  $("hear-rise").onclick = () => {
+    pause();
+    time = Math.max(0, Math.min(a[marker],b[marker]) - 2);
+    clock();
+    share();
+    play();
+  };
+}
+function choose(code, selectedSpeed = speed, selectedPair = null) {
+  change(() => { solo = code; speed = selectedSpeed; pair = selectedPair; });
+  updateStereo();
   document.querySelectorAll("[data-solo]").forEach(button => {
     const selected = button.dataset.solo === solo;
     button.setAttribute("aria-pressed", String(selected));
-    button.closest(".station").classList.toggle("dim", !!solo && !selected);
+    const row = button.closest(".station");
+    const ear = pair ? pair.indexOf(button.dataset.solo) : -1;
+    row.classList.toggle("dim", pair ? ear === -1 : !!solo && !selected);
+    row.querySelector(".ear").classList.toggle("right", ear === 1);
+    row.querySelector(".ear").textContent = ear === 0 ? "Left" : ear === 1 ? "Right" : "";
   });
-  $("mix").setAttribute("aria-pressed", String(!solo));
-  $("summary").textContent = (solo ? name(solo) : "All " + data.size + " stations") + " · " +
+  $("mix").setAttribute("aria-pressed", String(!solo && !pair));
+  $("summary").textContent = (pair ? "Stereo" : solo ? name(solo) : "All " + data.size + " stations") + " · " +
     (seconds / speed).toFixed(2).replace(/0+$/, "").replace(/\.$/, "") + " s playback · Clock shows seconds from the earthquake origin.";
 }
 
@@ -204,6 +237,7 @@ function addRow(id) {
     element(band,"div").style.width = event.km[id] / 2.5 + "%";
     return;
   }
+  element(site,"span","","ear");
   const trace = data.get(id);
   const scope = element(row,"div","","scope");
   const canvas = element(scope,"canvas","","signal");
@@ -242,7 +276,10 @@ function render() {
       element($("legend"),"span", t + " s").style.left = (t + lead) * 100 / seconds + "%";
     }
     for (const id of data.keys()) addRow(id);
-    choose(data.has(solo) ? solo : "");
+    for (const id of ["left-ear","right-ear"]) {
+      $(id).replaceChildren(...[...data.keys()].map(k => new Option(name(k),k)));
+    }
+    choose(data.has(solo) ? solo : "", speed, pair ? stationPair(pair,data.keys()) : null);
     const rising = [...data].filter(([,t]) => t.rise !== null).sort((a,b) => a[1].rise - b[1].rise);
     let report = data.size < 5 ? data.size + " complete traces available. " : "";
     if (rising.length >= 2) {
@@ -267,9 +304,19 @@ $("start").onclick = () => jump(0);
 $("seek").oninput = e => jump(+e.target.value);
 $("speed").onchange = e => {
   const selectedSpeed = +e.target.value;
-  choose(solo, selectedSpeed);
+  choose(solo, selectedSpeed, pair);
 };
 $("mix").onclick = () => choose("");
+$("stereo").onclick = () => choose("", speed, pair ? null : stationPair(lastPair, data.keys()));
+$("swap").onclick = () => choose("", speed, [pair[1],pair[0]]);
+for (const [i,id] of ["left-ear","right-ear"].entries()) {
+  $(id).onchange = e => {
+    const updated = [...pair];
+    if (e.target.value === pair[1-i]) updated[1-i] = pair[i];
+    updated[i] = e.target.value;
+    choose("",speed,updated);
+  };
+}
 $("volume").oninput = e => {
   if (volume) volume.gain.setTargetAtTime(+e.target.value / 100, context.currentTime, .02);
 };
@@ -284,7 +331,7 @@ window.addEventListener("pagehide", pause);
 window.addEventListener("hashchange", () => {
   if (pending) return;
   pause();
-  ({event,speed,solo,time} = selection(location.hash));
+  ({event,speed,solo,time,pair} = selection(location.hash));
   render();
 });
 render();

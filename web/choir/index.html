@@ -18,7 +18,7 @@
 <h1><img class="mark" src="../echo.svg" alt="" width="72" height="72">Quake Echo</h1>
 <nav class="switches" aria-label="Quake Echo"><a href="../">Shaking</a> · <a href="../community/">Communities</a> · <a href="../depth/">Depths</a> · <strong aria-current="page">Listen</strong></nav>
 <h2>One earthquake, five listening posts</h2>
-<p class="intro">Which station picks up the first strong signal? Follow two minutes of vertical ground motion on a single clock. Speed it up to hear the waves.</p>
+<p class="intro">Which station picks up the first strong signal? Follow two minutes of vertical ground motion on a single clock. Speed it up to hear the waves, or put a different station in each ear.</p>
 <noscript>Turn on JavaScript to load and play the station recordings.</noscript>
 <div class="cases" aria-label="Choose an earthquake">
 <button data-case="coast">Sunshine Coast, BC <small>February 21, 2025</small></button>
@@ -37,6 +37,16 @@
 <label>Speed <select id="speed"><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option><option value="64">64×</option></select></label>
 <label>Volume <input id="volume" type="range" min="0" max="100" value="45"></label>
 <button id="mix">All stations</button>
+<button id="stereo" aria-controls="channels" aria-pressed="false">Two stations · stereo</button>
+</div>
+<div id="channels" hidden>
+<div class="bar">
+<label>Left ear <select id="left-ear"></select></label>
+<label>Right ear <select id="right-ear"></select></label>
+<button id="swap">Swap ears</button>
+<button id="hear-rise" class="primary">Play from first rise</button>
+</div>
+<p id="lag" role="status"></p>
 </div>
 <div class="scrub"><input aria-label="Position in the recording" type="range" id="seek" min="0" max="120" step=".01" value="0"><output id="clock" for="seek"></output></div>
 <p id="summary"></p>
@@ -50,6 +60,7 @@
 <summary>How to read and hear the signals</summary>
 <p>Time zero is the published earthquake origin. Each station records the vertical component (HHZ) 100 times a second. We align the readings by their UTC timestamps, starting 11 seconds before the earthquake. Distances are rounded straight across the Earth’s surface from the epicentre.</p>
 <p>The dashed line marks the origin. The orange marker shows the first sample after the origin to exceed 12 times that station’s background level. We calculate the background as the root mean square from 10 to 1 seconds before the quake. Local noise, rock, depth and the chosen threshold all affect that time. It is an exploratory marker, separate from a seismologist’s phase pick. The dark dot marks the largest absolute sample in the window.</p>
+<p>Try Two stations with headphones. Each ear gets the full trace from its selected station on the same clock. The times shown are seconds in the original record. Playback at 16× compresses a 16-second gap to one second. Play from first rise starts two seconds of recorded time before the earlier marker. If either trace lacks a rise, the button uses the earlier peak.</p>
 <p>We reduce slow drift with a simple 1 Hz high-pass filter, then scale each station to its own peak. Compare timing and shape. Loudness cannot tell you which location shook hardest. At 16×, one second of sound covers 16 seconds of motion and raises the frequencies by the same factor. The sounds come from the sensor readings, without a microphone or added musical tones.</p>
 <p><a href="../felt/">Compare the reports from people who felt the Sunshine Coast quake</a> or <a href="../depth/">explore how deep it started</a>.</p>
 </details>
