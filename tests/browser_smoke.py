@@ -141,6 +141,19 @@ def main():
                 page.fill('#anchor','')
                 page.locator('#next-a').click()
                 expect(page.locator('#count-a')).to_contain_text('51–100')
+                page.get_by_role("link",name="Listen",exact=True).click()
+                expect(page.locator("#stations .station")).to_have_count(5)
+                expect(page.locator("#stations .site").first).to_contain_text("Vancouver")
+                page.locator('[data-case="orcas"]').click()
+                expect(page.locator("#stations .site").first).to_contain_text("Sidney")
+                page.set_viewport_size({"width": 350, "height": 844})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                # Exercise failure and retry protection without contacting NRCan.
+                page.route("**/fdsnws/dataselect/**", lambda r: r.fulfill(
+                    status=204, headers={"Access-Control-Allow-Origin":"*"}))
+                page.locator("#fetch").click()
+                expect(page.locator("#message")).to_contain_text("enough complete")
+                expect(page.locator("#player")).to_be_hidden()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, source evidence and mobile layout")

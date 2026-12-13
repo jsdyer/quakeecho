@@ -1,7 +1,7 @@
 {
   "id": "quakeecho",
   "title": "Quake Echo",
-  "description": "Explore shaking by distance for the 2025 Sunshine Coast earthquake and chart annual earthquake counts near Canadian communities.",
+  "description": "Hear two earthquakes at five BC stations, compare reported shaking on the Sunshine Coast and explore earthquake history near Canadian communities.",
   "category": "places",
   "tags": [
     "Canada",
@@ -17,7 +17,11 @@
     "GeoNet",
     "New Zealand",
     "Iceland",
-    "EPOS"
+    "EPOS",
+    "seismograms",
+    "earthquake sounds",
+    "seismic waves",
+    "CNSN"
   ],
   "icon": "activity",
   "url": "/quakeecho/",
@@ -25,8 +29,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "USGS and Earthquakes Canada document the Sunshine Coast quake. Explore regional USGS events since 2016 and compare depths with GeoNet and Iceland’s EPOS bulletin.",
+    "mode": "mixed",
+    "detail": "USGS, Earthquakes Canada, GeoNet and EPOS Iceland supply the saved records. Listen loads BC station recordings directly from Natural Resources Canada on request.",
     "cadence": "Monthly",
     "probes": [
       {

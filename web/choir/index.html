@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear the Sunshine Coast earthquake at five BC stations · Quake Echo</title>
+<meta name="description" content="Listen to the same earthquake reach Vancouver, Whistler, Haney, Sidney and Tofino. Follow real seismograms from two earthquakes on one clock.">
+<link rel="canonical" href="https://coolcode.ca/quakeecho/choir/">
+<meta name="theme-color" content="#174f53">
+<link rel="icon" type="image/svg+xml" href="../echo.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./choir.css">
+<script type="module" src="./listen.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="quakeecho">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/quakeecho">Source &amp; guide</a></header>
+<main id="main">
+<h1><img class="mark" src="../echo.svg" alt="" width="72" height="72">Quake Echo</h1>
+<nav class="switches" aria-label="Quake Echo"><a href="../">Shaking</a> · <a href="../community/">Communities</a> · <a href="../depth/">Depths</a> · <strong aria-current="page">Listen</strong></nav>
+<h2>One earthquake, five listening posts</h2>
+<p class="intro">Which station picks up the first strong signal? Follow two minutes of vertical ground motion on a single clock. Speed it up to hear the waves.</p>
+<noscript>Turn on JavaScript to load and play the station recordings.</noscript>
+<div class="cases" aria-label="Choose an earthquake">
+<button data-case="coast">Sunshine Coast, BC <small>February 21, 2025</small></button>
+<button data-case="orcas">Orcas Island, WA <small>March 3, 2025</small></button>
+</div>
+<div class="caseInfo"><a id="origin">Event bulletin</a><a id="share">Link to this view</a></div>
+<div id="load">
+<button class="primary" id="fetch">Load station recordings</button>
+<small>One direct request to Earthquakes Canada for this event. Playback stays in this tab.</small>
+</div>
+<p id="message" role="status"></p>
+<div id="console"><div id="player" hidden>
+<div class="bar">
+<button id="play" class="primary">Play</button>
+<button id="start">Restart</button>
+<label>Speed <select id="speed"><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option><option value="64">64×</option></select></label>
+<label>Volume <input id="volume" type="range" min="0" max="100" value="45"></label>
+<button id="mix">All stations</button>
+</div>
+<div class="scrub"><input aria-label="Position in the recording" type="range" id="seek" min="0" max="120" step=".01" value="0"><output id="clock" for="seek"></output></div>
+<p id="summary"></p>
+</div>
+<div class="plate" id="plate-clock">
+<div class="scale" id="legend"></div>
+<div id="stations"></div>
+</div>
+</div><p class="note" id="help"></p>
+<details>
+<summary>How to read and hear the signals</summary>
+<p>Time zero is the published earthquake origin. Each station records the vertical component (HHZ) 100 times a second. We align the readings by their UTC timestamps, starting 11 seconds before the earthquake. Distances are rounded straight across the Earth’s surface from the epicentre.</p>
+<p>The dashed line marks the origin. The orange marker shows the first sample after the origin to exceed 12 times that station’s background level. We calculate the background as the root mean square from 10 to 1 seconds before the quake. Local noise, rock, depth and the chosen threshold all affect that time. It is an exploratory marker, separate from a seismologist’s phase pick. The dark dot marks the largest absolute sample in the window.</p>
+<p>We reduce slow drift with a simple 1 Hz high-pass filter, then scale each station to its own peak. Compare timing and shape. Loudness cannot tell you which location shook hardest. At 16×, one second of sound covers 16 seconds of motion and raises the frequencies by the same factor. The sounds come from the sensor readings, without a microphone or added musical tones.</p>
+<p><a href="../felt/">Compare the reports from people who felt the Sunshine Coast quake</a> or <a href="../depth/">explore how deep it started</a>.</p>
+</details>
+<details>
+<summary>Station records, credit and privacy</summary>
+<p>Natural Resources Canada (1975). <a href="https://doi.org/10.7914/SN/CN">Canadian National Seismograph Network</a> [Dataset]. International Federation of Digital Seismograph Networks. Vancouver is Queen Elizabeth Park. All five stations are in British Columbia.</p>
+<p>Waveforms come directly from Natural Resources Canada’s <a href="https://earthquakescanada.nrcan.gc.ca/stndon/NWFA-ANFO/index-en.php">National WaveForm Archive</a> through FDSN dataselect. CoolCode does not host or export these recordings. The archive sees your connection and the requested event window. The station mix, playback position and speed are local. A link can include those settings. Only a request time is saved locally to space requests.</p>
+<p><a href="https://earthquakescanada.nrcan.gc.ca/stndon/NWFA-ANFO/usage-en.php">Request limits</a> · <a href="https://earthquakescanada.nrcan.gc.ca/stndon/NWFA-ANFO/dist_policy-en.php">Data policy</a> · <a href="https://earthquakescanada.nrcan.gc.ca/cite-en.php">Citation</a></p>
+</details>
+</main>
+<footer>Quake Echo · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></footer>
+</body></html>
