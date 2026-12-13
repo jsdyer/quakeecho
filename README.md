@@ -5,6 +5,7 @@ Compare agency estimates of the same Sunshine Coast earthquake and explore where
 <!-- coolcode:guide -->
 Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events.
 For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count.
+Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand quake of similar magnitude. Try the deepest match, then switch to Saint John and Iceland. You can start from any community event with a non-negative depth or filter either list by place or date. Each pair has a share link and source records. The archives cover different regions and periods, so use them for individual comparisons.
 <!-- /coolcode:guide -->
 
 ## Data and interpretation
@@ -16,6 +17,17 @@ This reviewed cross-border case pairs the [Canadian archival bulletin](https://e
 The [interactive chart](https://coolcode.ca/quakeecho/) starts within 150 km. Choose all distances or search a locality to include farther areas. The country filter applies alongside the distance and response filters. Searching a name opens all distances. Reset restores both countries and highlights Sechelt. Select a circle, use the area menu for overlapping points, or expand the exact values. Circle area scales with response count above a small visibility floor. Changing the minimum count keeps the scale fixed. The selected area and the whole-event response total have different denominators.
 
 The [BC comparison](https://coolcode.ca/quakeecho/felt/) orders eight selected communities by distance. Its two columns use separate scales. The depth graphic uses a shared surface and depth scale for the two agency solutions. The [community charts](https://coolcode.ca/quakeecho/community/) count all matching catalogue events by UTC year before table pagination. A zero means no matches in the snapshot. The asterisk marks the last year, which can be incomplete.
+
+## Comparing depths across catalogues
+
+[Compare depths](https://coolcode.ca/quakeecho/depth/) starts with the USGS solution for the Sunshine Coast event. USGS can assign a standard depth to a poorly constrained earthquake. The main tab shows the separate Canadian estimate. The regional catalogue includes nearby US and offshore events. The comparison uses reported depths at or below the reference surface. Negative-depth rows remain in the community search.
+
+- [GeoNet Aotearoa New Zealand Earthquake Catalogue](https://doi.org/10.21420/0S8P-TZ38) via the [FDSN event API](https://www.geonet.org.nz/data/access/FDSN). We acknowledge GeoNet and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE. See the [GeoNet policy](https://www.geonet.org.nz/policy). We select earthquakes of magnitude 3+ since 2016 in 33–49° S, 165–180° E, including offshore locations. Two-year requests stay within the 10,000-record limit. The general GeoNet recent list is capped at 100.
+- [Icelandic Meteorological Office via EPOS Iceland](https://api.vedur.is/epos/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [conditions](https://en.vedur.is/about-imo/the-web/conditions). We select Mw 3+ in the 2016–2019 reviewed bulletin for Askja, Bárðarbunga, Katla, Öræfajökull, Torfajökull and the South Iceland Seismic Zone. Depths are converted from metres to kilometres. Magnitudes of larger events are under review. The download date and source queries are in the comparison and its saved data.
+
+The closest match minimizes the absolute magnitude difference within the filtered archive. Default ties favour the newest event. Shallowest and deepest stay within the same tied group. A visitor may select any pair. Magnitude scales and depth reference surfaces differ across networks. The comparison cannot establish relative hazard or shaking at the surface.
+
+`python scripts/depth_catalog.py` fetches both public sources and checks the records before replacing `web/data/depth.json`. Monthly refresh runs the same collector. The regular build is offline. Shared links use event identifiers in a URL fragment and omit typed searches.
 
 ## Reproducing the edition
 

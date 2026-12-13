@@ -55,7 +55,7 @@ def render(stage):
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(summary)}"><link rel="canonical" href="{BASE}{route}">
 <meta name="theme-color" content="#20284c"><link rel="icon" type="image/svg+xml" href="{root}echo.svg"><link rel="stylesheet" href="{root}style.css"><script type="module" src="{root}community/search.mjs"></script></head>
 <body><header><a href="{root}">Quake Echo</a><a href="https://coolcode.ca/">CoolCode.ca</a></header><main><h1><img class="mark" src="{root}echo.svg" alt="" width="72" height="72">{escape(title)}</h1>
-<p class="lead">{escape(summary)}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · Searches stay on this device</small></p><nav aria-label="Saved communities">{nav}</nav>
+<p><a href="{root}depth/">Compare depths with New Zealand or Iceland</a></p><p class="lead">{escape(summary)}</p><p data-coolcode-commitments><small>No CoolCode account · No ads · Searches stay on this device</small></p><nav aria-label="Saved communities">{nav}</nav>
 <h2>Find events near a point</h2><form class="controls"><label>Latitude<input name="lat" type="number" step="any" min="{data['bounds']['minlatitude']}" max="{data['bounds']['maxlatitude']}" value="{lat}" required></label>
 <label>Longitude<input name="lon" type="number" step="any" min="{data['bounds']['minlongitude']}" max="{data['bounds']['maxlongitude']}" value="{lon}" required></label>
 <label>Radius in km<input name="radius" type="number" step="1" min="1" max="1000" value="250" required></label>
@@ -74,4 +74,4 @@ def render(stage):
         folder = stage / route
         folder.mkdir(parents=True, exist_ok=True)
         (folder/'index.html').write_text(page)
-    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{r}</loc></url>' for r in ['','felt/',*routes])+'</urlset>\n')
+    (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{r}</loc></url>' for r in ['','felt/','depth/',*routes])+'</urlset>\n')

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare earthquake depths with New Zealand and Iceland · Quake Echo</title>
+<meta name="description" content="Pick an earthquake near a Canadian community. Find a New Zealand or Icelandic quake of similar magnitude and compare how far below the surface each began.">
+<link rel="canonical" href="https://coolcode.ca/quakeecho/depth/">
+<meta name="theme-color" content="#20284c">
+<link rel="icon" type="image/svg+xml" href="../echo.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./depth.css">
+<script type="module" src="./explore.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="quakeecho">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode</a><a href="https://github.com/jsdyer/quakeecho">Source &amp; guide</a></header>
+<main id="main">
+<h1><img class="mark" src="../echo.svg" alt="" width="72" height="72">Quake Echo</h1>
+<nav class="switches" aria-label="Quake Echo"><a href="../">Sunshine Coast</a> · <a href="../community/">Communities</a> · <strong aria-current="page">Depths</strong></nav>
+<h2>Same magnitude, different depth?</h2>
+<p>Match an earthquake near Canada with one abroad and see how deep each began.</p>
+<p id="state" role="status">Loading the saved earthquake records…</p>
+<noscript>Enable JavaScript to choose events or use the source links below.</noscript>
+<div id="explorer" hidden>
+<div class="switches examples" aria-label="Examples"><button id="coast">Sunshine Coast &amp; New Zealand</button><button id="saint">Saint John &amp; Iceland</button><button id="surprise">Surprise me</button></div>
+<details id="custom"><summary>Choose your own pair by place or date</summary>
+<div class="controls" id="choices">
+<div>
+<label for="anchor">Canadian region · USGS</label>
+<input type="search" id="anchor" placeholder="Place or date, e.g. Tofino 2018" aria-label="Search the Canadian region by place or date" autocomplete="off">
+<select id="event" aria-label="First earthquake"></select>
+<div class="pager"><button id="prev-a" aria-label="Previous regional events">‹</button><span id="count-a"></span><button id="next-a" aria-label="More regional events">›</button></div>
+</div>
+<div>
+<label class="pick" for="network">Compare with <select id="network"><option value="nz">New Zealand</option><option value="iceland">Iceland</option></select></label>
+<input type="search" id="filter" placeholder="Place or date, e.g. Kaikoura" aria-label="Search the other archive by place or date" autocomplete="off">
+<select id="peer" aria-label="Second earthquake, closest magnitudes first"></select>
+<div class="pager"><button id="prev-b" aria-label="Previous international events">‹</button><span id="count-b"></span><button id="next-b" aria-label="More international events">›</button></div>
+</div>
+</div>
+<p class="note" id="range"></p></details>
+<div id="matches" class="switches"><strong>Closest magnitudes</strong>
+<button id="recent">Newest</button><button id="shallow">Shallowest</button><button id="deep">Deepest</button></div>
+<p id="found" role="status"></p>
+<article id="pair" class="compare" hidden>
+<h3 id="difference" class="finding"></h3>
+<div class="columns">
+<div class="event"><b id="a-place"></b><span id="a-size"></span><strong id="a-depth"></strong></div>
+<div class="event"><b id="b-place"></b><span id="b-size"></span><strong id="b-depth"></strong></div>
+</div>
+<figure>
+<div id="layers" aria-hidden="true">
+<div id="ticks"></div>
+<div class="shaft" id="left"></div><div class="shaft" id="right"></div>
+</div>
+<figcaption>Depth in kilometres, measured down from each catalogue’s reference surface. Both markers use the same scale.</figcaption>
+</figure>
+<div class="columns">
+<div><span id="a-time"></span><span id="a-coords"></span><a id="a-source">USGS event</a></div>
+<div><span id="b-time"></span><span id="b-coords"></span><a id="b-source"></a> <a id="b-json">GeoNet JSON</a></div>
+</div>
+<p class="switches"><a id="share">Link to this pair</a> · <a id="csv" download="quake-echo-depths.csv">Download both records (CSV)</a></p>
+<p id="method" class="note"></p>
+</article>
+</div>
+<section><h2>What can you compare?</h2>
+<p>Magnitude describes the size of an earthquake. Depth estimates where it started. Networks use different methods and magnitude scales. A similar number does not predict similar shaking. The archives have different boundaries and time spans, so counts here cannot tell you which country has more earthquakes.</p>
+<p>Only depths of zero or greater are plotted. Extra decimal places reflect the published values and do not imply metre-level accuracy. Some estimates use standard depths when the data are limited. For instance, <a href="../#shaking">the Sunshine Coast case</a> shows how agencies can disagree about depth.</p>
+<p><a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS</a> · Magnitude 3+ from 2016 in Canada, nearby U.S. areas and offshore, within 41–84° N and 142–50° W. <span id="us-date"></span> Start from a <a href="../community/">community search</a> to choose events within a radius.</p>
+<p><a href="https://doi.org/10.21420/0S8P-TZ38">GeoNet Aotearoa New Zealand Earthquake Catalogue</a> · Magnitude 3+ from 2016 within 33–49° S and 165–180° E, including offshore events. We thank GeoNet and its sponsors NHC, Earth Sciences NZ, LINZ, NEMA and MBIE. <a href="https://www.geonet.org.nz/policy">Data policy</a> · <a href="https://www.geonet.org.nz/data/access/FDSN">Archive API</a></p>
+<p><a href="https://api.vedur.is/epos/">Icelandic Meteorological Office, EPOS Iceland</a> · Mw 3+ from the 2016–2019 bulletin for five volcanic areas and the South Iceland Seismic Zone. The agency is reviewing larger magnitudes. CoolCode selected records and converted depths from metres to kilometres. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://en.vedur.is/about-imo/the-web/conditions">Terms</a></p>
+<p id="download-date"></p>
+</section></main>
+<footer>Quake Echo · Searches stay in your browser. Only the event IDs and selected archive appear in a shared link. <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></footer>
+</body></html>

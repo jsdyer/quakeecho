@@ -12,7 +12,12 @@
     "earthquake charts",
     "Sechelt",
     "Vancouver",
-    "shaking intensity"
+    "shaking intensity",
+    "earthquake depth",
+    "GeoNet",
+    "New Zealand",
+    "Iceland",
+    "EPOS"
   ],
   "icon": "activity",
   "url": "/quakeecho/",
@@ -21,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "USGS supplies community shaking reports and a regional magnitude 3+ catalogue since 2016. Compare the Sunshine Coast event with the Earthquakes Canada bulletin.",
+    "detail": "USGS and Earthquakes Canada document the Sunshine Coast quake. Explore regional USGS events since 2016 and compare depths with GeoNet and Iceland’s EPOS bulletin.",
     "cadence": "Monthly",
     "probes": [
       {

@@ -22,9 +22,20 @@ function nextPage() {
     link.href = 'https://earthquake.usgs.gov/earthquakes/eventpage/' + encodeURIComponent(row[0]);
     link.textContent = row[1].slice(0, 10);
     tr.insertCell().append(link);
-    for (const value of [row[4], Math.round(distance), row[5], row[6] ?? 'Unreported', row[7]]) {
-      tr.insertCell().textContent = value;
+    tr.insertCell().textContent = row[4];
+    tr.insertCell().textContent = Math.round(distance);
+    const depth = tr.insertCell();
+    depth.textContent = row[5];
+    if (row[5] >= 0) {
+      // Resolve from the module, including on nested community pages.
+      const compare = document.createElement('a');
+      compare.href = new URL('../depth/#event=' + encodeURIComponent(row[0]), import.meta.url);
+      compare.textContent = 'Compare';
+      compare.setAttribute('aria-label', 'Compare depth for ' + row[7] + ' on ' + row[1].slice(0, 10));
+      depth.append(' · ', compare);
     }
+    tr.insertCell().textContent = row[6] ?? 'Unreported';
+    tr.insertCell().textContent = row[7];
   }
   showing = Math.min(showing + 20, result.length);
   status.textContent = result.length.toLocaleString() + ' matching events. Showing ' + showing.toLocaleString() + '.';

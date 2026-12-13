@@ -53,3 +53,5 @@ def collect():
 
 if __name__=='__main__':
     collect()
+    from depth_catalog import collect as collect_depth
+    collect_depth()
