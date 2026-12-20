@@ -9,6 +9,10 @@ Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand 
 Choose Listen to hear the Sunshine Coast earthquake at five BC stations. Select Load station recordings, then play all stations or solo one. Use Rise and Peak to move the shared clock, then switch to the Orcas Island earthquake to see how the order changes.
 <!-- /coolcode:guide -->
 
+## Compare two reporting areas
+
+Use the arrows to move through reports in the current sort order. Pin one area, then choose a second circle or search for another community. A pinned reading remains available when filters exclude it. **Link to comparison** opens those two published areas with the standard filters. The link includes the public area labels and any selected U.S. ZIP, and omits the typed search. Reset chart clears the pin. The coastal illustration is decorative. For recorded waveforms use Listen.
+
 ## Compare station recordings
 
 [Try Vancouver and Tofino in stereo](https://coolcode.ca/quakeecho/choir/#event=coast&pair=QEPB,TOFB&speed=8). Load the recordings, then play from the first rise. Choose any two complete recordings and swap ears while the audio plays. The pink and blue channel labels identify the traces even when listening through a single speaker. The clock remains aligned to the event, while the player reports the measured gap and the shorter gap you hear. Rise means a local threshold crossing. A station can peak before another station despite crossing its own threshold later. Interpret the displayed hundredths as the sampling interval, without inferring a precise wave arrival or speed. This uses the same single archive request. The shared URL fragment includes the two station codes.

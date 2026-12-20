@@ -1,6 +1,6 @@
 import {el,fmt,options} from './ui.mjs';
 
-import {areaLabel,country} from './model.mjs';
+import {areaLabel,country,selectionLink,intensityDifference} from './model.mjs';
 
 const ns='http://www.w3.org/2000/svg';
 function mark(parent,tag,attrs,text){
@@ -12,17 +12,62 @@ function mark(parent,tag,attrs,text){
 }
 const name=r=>country(r)==='us' ? r.city+' · ZIP '+r.area : r.city || r.area;
 const description=r=>name(r)+' · '+r.distance+' km · CDI '+r.intensity.toFixed(1)+' · '+fmt(r.reports,0)+' responses'+(r.suspect?' · flagged':'');
-export function makePlot(all){
+export function makePlot(all,pinned){
   const svg=el('plot'), picker=el('inspect');
   const maxDistance=Math.max(...all.map(r=>r.distance));
   const maxIntensity=Math.ceil(Math.max(5,...all.map(r=>r.intensity)));
   const maxReports=Math.max(1,...all.map(r=>r.reports));
   let rows=[],selected,near=true;
   const points=new Map();
+  function compare(r){
+    el('pin-area').textContent=pinned?'Unpin '+name(pinned):'Pin for comparison';
+    el('area-link').href=selectionLink(r,pinned);
+    el('area-link').textContent=pinned?'Link to comparison':'Link to selection';
+    const ring=el('pinned-ring');
+    const baseline=pinned!==r && points.get(pinned);
+    el('pinned-key').hidden=!baseline;
+    ring.style.display=baseline?'':'none';
+    if(baseline){
+      ring.setAttribute('cx',baseline.getAttribute('cx'));
+      ring.setAttribute('cy',baseline.getAttribute('cy'));
+      ring.setAttribute('r',+baseline.getAttribute('r')+6);
+    }
+    el('comparison').hidden=!pinned;
+    if(!pinned)return;
+    const other=pinned!==r;
+    el('pinned-readout').hidden=!other;
+    const message=el('difference');
+    if(!other){
+      message.textContent=name(pinned)+' is pinned. Choose another area to compare.';
+      return;
+    }
+    el('base-name').textContent=name(pinned)+(pinned.suspect?' · flagged by USGS':'');
+    el('base-source').textContent='Pinned · '+areaLabel(pinned)+(points.has(pinned)?'':' · outside filters');
+    el('base-intensity').textContent=pinned.intensity.toFixed(1);
+    el('base-distance').textContent=fmt(pinned.distance,1)+' km';
+    el('base-responses').textContent=fmt(pinned.reports,0);
+    const delta=intensityDifference(r,pinned);
+    message.textContent=delta
+      ? name(r)+' reported a CDI '+Math.abs(delta).toFixed(1)+(delta>0?' higher':' lower')+' than '+name(pinned)+'.'
+      : name(r)+' and '+name(pinned)+' reported the same CDI.';
+  }
+  el('pin-area').onclick=()=>{
+    pinned=pinned?undefined:selected;
+    compare(selected);
+  };
+  function step(offset){
+    const next=rows[rows.indexOf(selected)+offset];
+    if(next)select(next);
+  }
+  el('next-area').onclick=()=>step(1);
+  el('back-area').onclick=()=>step(-1);
   function select(r){
     selected=r;
     if(!r) return;
     picker.value=r.area;
+    el('back-area').disabled=rows.indexOf(r)===0;
+    el('next-area').disabled=rows.indexOf(r)===rows.length-1;
+    compare(r);
     for(const [item,point] of points) point.classList.toggle('active',item===r);
     const p=points.get(r);
     const x=+p.getAttribute('cx'),y=+p.getAttribute('cy'),radius=+p.getAttribute('r');
@@ -81,6 +126,7 @@ export function makePlot(all){
       p.addEventListener('click',()=>select(r));
       points.set(r,p);
     }
+    mark(svg,'circle',{id:'pinned-ring'});
     mark(svg,'circle',{id:'halo'});
     mark(svg,'text',{id:'pin'});
     select(selected);
@@ -93,12 +139,14 @@ export function makePlot(all){
   }
   picker.onchange=()=>select(rows.find(r=>r.area===picker.value));
   new ResizeObserver(draw).observe(svg);
-  return (next,zoom,city)=>{
+  function plot(next,zoom,city,area){
     rows=next;near=zoom;
-    selected=rows.find(r=>r.city===city) || (rows.includes(selected)?selected:rows[0]);
+    selected=rows.find(r=>r.area===area) || rows.find(r=>r.city===city) || (rows.includes(selected)?selected:rows[0]);
     el('chart').hidden=!rows.length;
     if(!rows.length) for(const button of document.querySelectorAll('[data-city]')) button.setAttribute('aria-pressed','false');
     options('inspect',rows.map(r=>[r.area,description(r)]));
     draw();
-  };
+  }
+  plot.unpin=()=>{pinned=undefined;};
+  return plot;
 }

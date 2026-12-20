@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 232" fill="none">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+   <stop stop-color="#0d4551"/><stop offset=".6" stop-color="#519699"/><stop offset="1" stop-color="#0e5265"/>
+  </linearGradient>
+  <linearGradient id="veil">
+   <stop stop-color="#092f39"/><stop offset=".45" stop-color="#092f39" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+   <path d="M32 0H0V32" stroke="#a5efdc" opacity=".22"/>
+   <path d="M0 3V0H3" stroke="#baf2df" opacity=".8"/>
+  </pattern>
+  <path id="fir" d="M0 0L-4 10H-2L-7 18H-4L-9 27H-1V32H1V27H9L5 18H7L2 10H4Z"/>
+ </defs>
+ <path fill="url(#dusk)" d="M0 0H620V232H0z"/>
+ <path fill="url(#grid)" d="M0 0H620V232H0z"/>
+ <circle cx="408" cy="106" r="61" fill="#ffba70"/>
+ <path d="M218 137L268 105 296 116 333 77 378 102 406 87 432 96 506 57 560 101 609 89 620 110V161H212" fill="#a0cacc"/>
+ <path fill="#468591" d="M243 121L339 86 348 102 371 109 395 125 429 110 455 108 508 63 564 106 620 108V154H221"/>
+ <path fill="#226271" d="M0 143L135 74 183 96 226 42 249 66 267 74 293 101 308 102 348 130 423 114 464 118 490 108 541 69 574 74 620 43V157H0"/>
+ <path fill="#d1e9df" d="M184 97L226 42 249 66 267 74 283 91 257 78 239 76 230 62 218 71 220 62 202 86Z"/>
+ <path fill="#0c4151" d="M0 151L160 72 195 108 223 93 260 113 276 110 304 124 335 132 358 138 385 137 414 141 474 127 510 95 551 106 620 69V159H0Z"/>
+ <path fill="#64b7b1" d="M144 153H620V232H144Z"/>
+ <path stroke="#d6f9e7" d="M319 160H457m-120 3h43m57 4h73m-189 10h44m58 5h100m-210 7h82m45 17h45"/>
+ <path fill="#ffd59b" d="M378 153H443L397 156H433L372 159H429L381 165H428L399 168H449L381 176H421L406 180H396L413 177H357L427 170H366L415 166H368L402 162H347L412 158H375Z"/>
+ <g fill="#082f3d">
+   <path d="M0 98L214 125 254 140 262 149 316 153 366 170 266 175 302 180 325 192 412 207 471 232H0ZM620 94L568 123 535 143 445 157 526 161 491 178 437 190 566 202 503 232H620Z"/>
+   <use href="#fir" transform="translate(592 31) scale(3)"/><use href="#fir" transform="translate(612 14) scale(3.5)"/>
+   <use href="#fir" transform="translate(565 75) scale(2)"/><use href="#fir" transform="translate(544 90) scale(1.8)"/>
+   <use href="#fir" transform="translate(519 120)"/><use href="#fir" transform="translate(506 127) scale(.75)"/>
+   <use href="#fir" transform="translate(230 85) scale(2)"/><use href="#fir" transform="translate(256 110) scale(1.5)"/>
+   <use href="#fir" transform="translate(291 126)"/><use href="#fir" transform="translate(306 142) scale(.6)"/>
+ </g>
+ <rect width="620" height="232" fill="url(#veil)"/>
+ <g stroke="#b2fce6" opacity=".75" stroke-width="1.35">
+  <circle cx="252" cy="152" r="16"/><circle cx="252" cy="152" r="36"/>
+  <circle cx="252" cy="152" r="64"/><circle cx="252" cy="152" r="105" opacity=".5"/>
+ </g>
+ <path d="M10 152H65L72 148 78 155 84 151 95 152 100 148 105 158 110 142 115 161 120 145 125 156 130 152 137 154 143 145 148 166 154 132 160 176 165 143 170 158 176 144 182 154 188 119 194 183 200 100 205 202 213 72 220 173 224 125 229 158 233 141 238 163 243 149 247 152H252" stroke="#ffb45e" stroke-width="2.8" stroke-linejoin="round"/>
+ <circle cx="252" cy="152" r="6" fill="#ffb45e"/>
+</svg>

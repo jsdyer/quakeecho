@@ -27,3 +27,22 @@ export function annualCounts(matches,start,end){
   }
   return years;
 }
+
+// Prefer the published area identifier, since cities can span several ZIP codes.
+// Old city-only URLs keep their original first-match behaviour.
+export function areaSelection(areas, search) {
+  const params = new URLSearchParams(search);
+  const row = areas.find(r => r.area === params.get('report'));
+  const pinned = areas.find(r => r.area === params.get('compare'));
+  return {city: row?.city || params.get('area') || 'Sechelt', area: row?.area, pinned};
+}
+
+export function selectionLink(row, pinned) {
+  const query = new URLSearchParams({area: row.city, report: row.area});
+  if (pinned) query.set('compare', pinned.area);
+  return '?' + query + '#shaking';
+}
+
+export function intensityDifference(row, pinned) {
+  return Math.round((row.intensity - pinned.intensity) * 10) / 10;
+}

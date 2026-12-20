@@ -42,6 +42,20 @@ def main():
                 near = page.locator('.dot').count()
                 page.locator('[data-city=Vancouver]').click()
                 assert page.locator('#responses').inner_text() == f"{rows['Vancouver']['reports']:,}"
+                page.locator('#pin-area').click()
+                page.locator('[data-city=Sechelt]').click()
+                expect(page.locator('#pinned-ring')).to_be_visible()
+                expect(page.locator('#base-name')).to_have_text('Vancouver')
+                expect(page.locator('#difference')).to_contain_text('higher')
+                shared = page.locator('#area-link').evaluate('link => link.href')
+                page.goto(shared)
+                expect(page.locator('#area-name')).to_have_text('Sechelt')
+                expect(page.locator('#base-name')).to_have_text('Vancouver')
+                page.locator('#next-area').click()
+                page.locator('#back-area').click()
+                expect(page.locator('#area-name')).to_have_text('Sechelt')
+                page.locator('#pin-area').click()
+                expect(page.locator('#comparison')).to_be_hidden()
                 page.locator('#range').select_option('all')
                 assert page.locator('.dot').count() > near
                 for button, field, best in [("strongest","intensity",max),("most","reports",max),("nearest","distance",min)]:

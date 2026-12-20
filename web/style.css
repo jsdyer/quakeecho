@@ -63,7 +63,7 @@ button[aria-pressed=true]{background:#174f53;color:white;border-color:#174f53}
 body[data-tool-id] h1{margin-top:.32em}
 
 /* Keep the event controls next to the plot while a reader explores the reports. */
-:root{--ink:#20284c;--paper:#f4f6fb;--panel:#fff;--muted:#465471;--line:#c4cede;--accent:#314d83}
+:root{--panel:#fff}
 header{border-bottom:2px solid var(--ink);padding:.8rem 0;gap:1rem}
 h1{display:flex;align-items:center;gap:.25em;font:750 clamp(1.85rem,4vw,3.8rem)/1.08 system-ui,sans-serif;letter-spacing:-.045em;margin:.48em 0 .24em;overflow-wrap:anywhere}
 .mark{width:1.2em;height:1.2em;flex:none}
@@ -89,7 +89,6 @@ button[aria-pressed=true]{background:#20284c;border-color:#20284c}
  .workspace>*{width:100%}
  .filters .controls{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.94rem}
  .filters input,.filters select{font-size:1rem;padding:.42rem .24rem}
- .filters .controls label:first-child{grid-column:1/-1}
  .filters .range label,.filters .range select{width:auto;display:inline-block}
  .filters .note{margin-bottom:.4rem}
  .mark{width:1.05em;height:1.05em}
@@ -98,3 +97,218 @@ button[aria-pressed=true]{background:#20284c;border-color:#20284c}
 #toggle-filters{width:100%;font-weight:650}
 #toggle-filters::after{content:" ＋"}
 #toggle-filters[aria-expanded=true]::after{content:" −"}
+
+/* Shared field chart palette */
+:root{
+  --ink:#12343b;
+  --accent:#00655f;
+  --muted:#455f63;
+  --line:#bed2cd;
+  --paper:#f4f7f2;
+  --sea:#092f39;
+  --sand:#ffb45e;
+  --fir:#065c5c;
+}
+.coast header{padding:.56rem 0;border:none;font-size:.9rem}
+.coast .mast,body:not(.coast)[data-tool-id] main>h1{
+  background:var(--sea) url(./coast.svg) right center/auto 100% no-repeat;
+  padding:clamp(1rem,2vw,1.7rem) 3%;
+  border-radius:.8rem .8rem 0 0;
+  color:white;
+}
+.coast .eyebrow{
+  color:var(--sand);
+  margin:0;
+  letter-spacing:.08em;
+  font:700 clamp(.78rem,1.2vw,1rem)/1.4 ui-monospace,monospace;
+}
+.coast .mast h1{
+  margin:.1em 0 0;
+  font-size:clamp(2.3rem,5.2vw,4.25rem);
+  letter-spacing:-.055em;
+}
+.coast .mast .mark{width:.95em;height:.95em}
+.coast nav{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0 2rem;
+  padding:0 3%;
+  background:var(--sea);
+  border-top:1px solid #396068;
+}
+.coast nav>*{
+  color:#a8f1de;
+  font-weight:650;
+  padding:.65rem 0 .48rem;
+  border-bottom:4px solid transparent;
+  text-decoration:none;
+}
+.coast nav a:hover{color:white;text-decoration:underline}
+.coast nav :focus-visible{outline-color:var(--sand);outline-offset:0}
+.coast nav strong{color:white;border-bottom-color:var(--sand)}
+main h2{font:750 clamp(1.4rem,2.5vw,2rem)/1.18 system-ui,sans-serif;letter-spacing:-.033em}
+/* History, recording and depth panels share the same survey colours. */
+body:not(.coast) header{font-size:.92rem;gap:.5rem;border-color:var(--line);align-items:center}
+body:not(.coast) nav a{font-weight:650}
+body:not(.coast) .lead{font-size:1.08rem}
+body:not(.coast)[data-tool-id] main>h1{
+  border-radius:.65rem;
+  margin-bottom:.8rem;
+  font-size:clamp(1.6rem,5vw,3.4rem);
+  background-size:46% auto;
+}
+body:not(.coast)[data-tool-id] main>h1 .mark{width:1em;height:1em}
+body:not([data-tool-id]) main>h1{font-size:clamp(1.55rem,4vw,3.1rem)}
+body:not(.coast) main nav{line-height:1.9}
+body:not(.coast) form.controls{background:#e1eee8;border-top:4px solid var(--fir)}
+body:not(.coast) form.controls button{background:var(--fir);color:white}
+body:not(.coast) form.controls button:hover{background:var(--sea)}
+body:not(.coast) .year-grid [aria-pressed=true]{background:var(--sea)}
+@media(max-width:590px){
+  body:not(.coast)[data-tool-id] main>h1{background-size:47% auto;padding:1rem 3%}
+  body:not(.coast)[data-tool-id] main>h1 .mark{display:none}
+  body:not([data-tool-id]) main>h1 .mark{display:none}
+  body:not(.coast) nav.switches{font-size:.92rem;gap:.3rem}
+}
+.coast .question{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.45rem;
+  padding-top:1.2rem;
+}
+.coast .question h2{margin:0}
+.coast .question a,.coast .plot-actions a{font-weight:650;font-size:.93rem}
+.coast button,.coast input,.coast select{border:1px solid #86a9a3;border-radius:.38rem}
+.coast button{
+  color:#094e50;
+  font-weight:650;
+  min-height:42px;
+  transition:background-color .15s;
+}
+.coast button:not(:disabled):hover{background:#d4eee8}
+.coast button[aria-pressed=true],.coast button[aria-pressed=true]:hover,
+.coast #pin-area{background:var(--fir);border-color:var(--fir);color:white}
+.coast #pin-area:hover{background:var(--sea)}
+.coast .switches{gap:.4rem;margin:.9rem 0}
+.coast .switches button{padding:.42rem .96rem;border-radius:2rem;font-size:.95rem}
+.coast .workspace{grid-template-columns:minmax(15rem,1fr) minmax(0,3.2fr)}
+.coast .filters{
+  background:#e1eee8;
+  border-top-color:var(--fir);
+  border-radius:.55rem;
+  padding:1rem;
+}
+.coast .filters label{font-size:.9rem;font-weight:650}
+.coast .filters .controls{gap:.8rem}
+.coast .filters .range label,.coast .search{display:grid;gap:.2rem}
+.coast .filters input,.coast .filters select,.coast #inspect{
+  width:100%;
+  min-width:0;
+  padding:.55rem .45rem;
+  min-height:44px;
+  font:inherit;
+  font-weight:400;
+  color:var(--ink);
+  background:white;
+}
+.coast .filters .note{margin:.5rem 0 .85rem}
+.coast .filter-end{display:grid;gap:.6rem;align-items:center;margin-top:1rem}
+.coast #sample{margin:0;font-variant-numeric:tabular-nums}
+.coast #chart{border-color:var(--line);border-top-color:var(--fir)}
+.coast .highlights{margin-bottom:.6rem}
+.coast .plot-key{color:var(--muted);font-size:.93rem;margin-bottom:.45rem}
+.coast #pinned-ring{
+  fill:none;
+  stroke:#904521;
+  stroke-width:2.5;
+  stroke-dasharray:4 2;
+  pointer-events:none;
+}
+.coast #plot{
+  background-image:linear-gradient(#eff5f2 1px,transparent 1px),
+                   linear-gradient(90deg,#eff5f2 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.coast .chart-controls{
+  display:grid;
+  grid-template-columns:2.85rem minmax(0,1fr) 2.85rem;
+  gap:.5rem;
+  align-items:end;
+  margin-top:.6rem;
+}
+.coast .chart-controls button{font-size:1.2rem;line-height:1;min-height:44px}
+.coast .readout{background:var(--sea);margin:.8rem 0;overflow-wrap:anywhere}
+.coast .readout>div{min-width:0}
+@media (min-width:761px) and (max-width:935px){
+  .coast .readout{grid-template-columns:repeat(3,1fr)}
+  .coast .readout>div:first-child{grid-column:1/-1}
+}
+.coast .baseline{background:#fff1d8;color:#633315;border-left:4px solid #d46919}
+.coast .baseline strong{color:inherit}
+.coast #difference{margin:.5rem 0;font-weight:550}
+.coast .plot-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem;align-items:center}
+.coast #contrast{border-left:4px solid #db742c;padding-left:.9rem}
+.coast #contrast:empty{display:none}
+.coast .finding{font:600 clamp(1rem,2vw,1.4rem)/1.35 system-ui,sans-serif;color:var(--fir)}
+.coast summary{color:var(--accent)}
+.coast .table{overscroll-behavior-x:contain}
+.coast .sources{display:flex;gap:.75rem;flex-wrap:wrap}
+@media(max-width:1020px){
+  .coast .mast{background-size:53% auto}
+  .coast .switches button{font-size:.88rem;padding:.35rem .7rem}
+}
+@media(max-width:760px){
+  .coast .mast{background-size:58% auto;background-position:right top;padding:.8rem 3%}
+  .coast nav{gap:0 1rem}
+  .coast .highlights strong{width:100%}
+  .coast .filters .controls{align-items:end}
+  .coast .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:end;padding:.7rem}
+  .coast .filters input,.coast .filters select{font-size:1rem}
+  .coast .filter-end{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0}
+  .coast #area-filters,.coast .filter-end{grid-column:1/-1}
+  .coast #toggle-filters,.coast #reset{font-size:.9rem;min-height:44px}
+  .coast #reset{min-height:38px;padding:.15rem .5rem}
+  .coast .filters .controls{gap:.65rem}
+  .coast .filters .controls label:last-child{grid-column:1/-1}
+  .coast .filters .range label{width:100%}
+  .coast .filters .note{margin-top:0}
+}
+@media(max-width:610px){
+  .coast .mast{
+    display:flex;
+    flex-direction:column;
+    background-size:auto 96px;
+    background-position:calc(100% + 35px) 0;
+  }
+  .coast .mast h1{font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.2;margin:0;order:-1}
+  .coast .mast .mark{display:none}
+  .coast .eyebrow{font-size:.72rem;max-width:17ch;letter-spacing:.04em;margin-top:.35rem}
+  .coast .eyebrow span{display:none}
+  .coast time{display:block}
+  .coast nav{font-size:.86rem;justify-content:space-between;gap:0 .45rem}
+  .coast .switches button{font-size:.85rem;padding:.32rem .64rem;min-height:38px}
+  .coast .switches{gap:.35rem;margin:.7rem 0}
+  .coast .question{padding-top:.9rem}
+  .coast .question a{font-size:.88rem}
+  .coast .highlights button{font-size:.85rem;padding:.4rem;flex-grow:1}
+  .coast .plot-key{font-size:.85rem}
+  .coast .chart-controls{gap:.3rem;grid-template-columns:2.4rem minmax(0,1fr) 2.4rem}
+  .coast .chart-controls button{padding:.25rem}
+  .coast .chart-controls label{min-width:0}
+}
+@media(max-width:374px){
+  .coast .mast{background-position:right center;background-size:56% auto}
+  .coast .filters{display:block}
+  .coast .filters .controls{grid-template-columns:minmax(0,1fr)}
+  .coast #toggle-filters,.coast .filter-end{margin-top:.45rem}
+}
+@media print{
+  .coast .mast,.coast .readout,body:not(.coast)[data-tool-id] main>h1{background:none;color:black}
+  .coast .readout strong,.coast .eyebrow{color:black}
+  .coast nav,.coast .filters,.coast button,.coast .switches,.coast .chart-controls{display:none}
+  .coast .workspace{display:block}
+  .coast #chart{break-inside:avoid}
+}

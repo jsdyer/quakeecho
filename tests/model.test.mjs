@@ -42,3 +42,19 @@ test('Canadian community names and U.S. ZIP codes retain their geographic meanin
  for(const term of ['v2y','V2Y 1A1','V2Y1A1'])assert.ok(postalQuery(term));
  assert.ok(!postalQuery('98281'));
 });
+
+import {areaSelection, selectionLink, intensityDifference} from '../web/model.mjs';
+test('share an exact US ZIP and a pinned town, keeping old city links usable',()=>{
+  const ca={city:'Walnut Grove',area:'Walnut Grove, BC, Canada',intensity:3.3};
+  const first={city:'Example',area:'01234',intensity:3.5};
+  const second={city:'Example',area:'01237',intensity:3.4};
+  const areas=[ca,first,second];
+  const link=new URL(selectionLink(second,ca),'https://example.com/quakeecho/');
+  assert.deepEqual(areaSelection(areas,link.search),{city:'Example',area:'01237',pinned:ca});
+  assert.equal(link.hash,'#shaking');
+  assert.equal(areaSelection(areas,'?area=Walnut+Grove').city,'Walnut Grove');
+  assert.equal(areaSelection(areas,'?compare=bad').pinned,undefined);
+  assert.equal(intensityDifference(second,ca),.1);
+  assert.equal(intensityDifference(ca,second),-.1);
+  assert.equal(intensityDifference(ca,ca),0);
+});
